@@ -587,11 +587,18 @@ html.sboot-on body{overflow:hidden}
           <div class="ai-fmt__panel" role="tabpanel" id="fmt-voice" aria-labelledby="fmtTab-voice" tabindex="0">
             <div class="ai-fmt__media ai-voice" id="aiVoiceDemo">
               <div class="ai-voice__top">
-                <span class="ai-voice__kicker">Демо: реклама кофейни «Зерно»</span>
+                <span class="ai-voice__kicker"><span class="ai-voice__live" aria-hidden="true"></span><span id="aiVoiceKicker">Реклама · тёплый голос, 12 с</span></span>
                 <div class="ai-voice__langs" role="group" aria-label="Язык озвучки">
                   <button type="button" class="ai-voice__lang" data-lang="ru" aria-pressed="true">RU<span class="sr-only"> — русский</span></button>
                   <button type="button" class="ai-voice__lang" data-lang="en" aria-pressed="false">EN<span class="sr-only"> — английский</span></button>
                 </div>
+              </div>
+              <div class="ai-voice__styles" role="group" aria-label="Жанр озвучки">
+                <button type="button" class="ai-voice__style" data-style="ad" aria-pressed="true">Реклама</button>
+                <button type="button" class="ai-voice__style" data-style="radio" aria-pressed="false">Радиоэфир</button>
+                <button type="button" class="ai-voice__style" data-style="film" aria-pressed="false">Трейлер</button>
+                <button type="button" class="ai-voice__style" data-style="phone" aria-pressed="false">Автоответчик</button>
+                <button type="button" class="ai-voice__style" data-style="doc" aria-pressed="false">За кадром</button>
               </div>
               <div class="ai-voice__player">
                 <button type="button" class="ai-voice__play" id="aiVoicePlay" aria-label="Слушать демо на русском" aria-pressed="false">
@@ -605,11 +612,11 @@ html.sboot-on body{overflow:hidden}
             </div>
             <div class="ai-fmt__info">
               <h3>Озвучка и синтез голоса</h3>
-              <p>Голосовые дорожки и локализация на разные языки без студии и дублей с диктором. Переключите язык: текст и голос те же, рынок другой.</p>
+              <p>Один текст, любой жанр: бодрый радиоэфир, трейлер с паузами, вежливый автоответчик или спокойный голос за кадром. Переключите жанр и язык: так звучат наши дикторы, собранные из текста.</p>
               <ul class="ai-fmt__list">
-                <li>Озвучка рекламы и обучающих видео</li>
-                <li>Локализация кампаний под другие рынки</li>
-                <li>Голос для сайта, ботов и соцсетей</li>
+                <li>Реклама, радиоэфир, трейлеры и закадровый текст</li>
+                <li>Автоответчик и голосовое меню для телефона</li>
+                <li>Локализация на другие языки тем же голосом</li>
               </ul>
             </div>
           </div>

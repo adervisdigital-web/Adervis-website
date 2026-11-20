@@ -887,43 +887,62 @@ function initAiFormats() {
   select(tabs.find((t) => t.getAttribute('aria-selected') === 'true') || tabs[0]);
 }
 
-// Демо озвучки RU / EN: полоски-«волна» показывают, сколько проиграно
+// Демо озвучки: пять жанров дикторов (реклама, радио, трейлер, автоответчик, документальное) × RU / EN.
+// Полоски-«волна» показывают, сколько проиграно; у каждого жанра свой рисунок волны.
 function initAiVoiceDemo() {
   const root = document.getElementById('aiVoiceDemo');
   if (!root) return;
   const audio = root.querySelector('#aiVoiceAudio');
   const play = root.querySelector('#aiVoicePlay');
   const text = root.querySelector('#aiVoiceText');
+  const kicker = root.querySelector('#aiVoiceKicker');
   const barsBox = root.querySelector('#aiVoiceBars');
   const langs = [...root.querySelectorAll('[data-lang]')];
-  const L = {
-    ru: { src: '../assets/audio/ai-demo-ru.mp3', label: 'Слушать демо на русском, 12 секунд', text: text.textContent },
-    en: { src: '../assets/audio/ai-demo-en.mp3', label: 'Слушать демо на английском, 11 секунд', text: '“Mornings start with the smell of fresh roast. Zerno coffee house: an oat cappuccino and a croissant for 290 roubles. Until ten a.m. Drop by.”' },
+  const styles = [...root.querySelectorAll('[data-style]')];
+  const A = '../assets/audio/';
+  // seed — рисунок волны: трейлер с паузами, радио плотное, телефон ровный
+  const V = {
+    ad: { name: 'Реклама', who: 'тёплый голос', seed: [1.7, 0.45, 0.25], ru: [A + 'ai-demo-ru.mp3', 12, 'Утро начинается с запаха свежей обжарки. Кофейня „Зерно“: капучино на овсяном и круассан за 290 рублей. До десяти утра. Заходите.'],
+      en: [A + 'ai-demo-en.mp3', 11, 'Mornings start with the smell of fresh roast. Zerno coffee house: an oat cappuccino and a croissant for 290 roubles. Until ten a.m. Drop by.'] },
+    radio: { name: 'Радиоэфир', who: 'утренний ведущий', seed: [2.3, 0.9, 0.45], ru: [A + 'ai-voice-radio-ru.mp3', 10, 'Доброе утро! На часах восемь, на дорогах пробки, а в эфире голос, которого вчера ещё не было. Его собрали в студии ADERVIS из обычного текста. Оставайтесь с нами!'],
+      en: [A + 'ai-voice-radio-en.mp3', 11, 'Good morning! It’s eight o’clock, traffic is crawling, and on air is a voice that didn’t exist yesterday. ADERVIS built it from plain text. Stay tuned!'] },
+    film: { name: 'Трейлер', who: 'низкий голос с паузами', seed: [0.9, 0.21, 0.08], ru: [A + 'ai-voice-film-ru.mp3', 22, 'В мире, где каждый ролик нужен ещё вчера… а диктор занят до пятницы… одна студия нашла другой путь. ADERVIS. Голос, рождённый из текста. Скоро на ваших экранах.'],
+      en: [A + 'ai-voice-film-en.mp3', 22, 'In a world where every video was due yesterday… and the voice actor is booked till Friday… one studio found another way. ADERVIS. A voice born from text. Coming soon.'] },
+    phone: { name: 'Автоответчик', who: 'голос в трубке', seed: [3.1, 1.3, 0.6], ru: [A + 'ai-voice-phone-ru.mp3', 16, 'Здравствуйте! Вы позвонили в студию ADERVIS. Чтобы заказать ролик, нажмите один. Чтобы узнать, человек ли с вами говорит, нажмите два. Или просто оставайтесь на линии: я никуда не тороплюсь.'],
+      en: [A + 'ai-voice-phone-en.mp3', 16, 'Hello! You’ve reached ADERVIS studio. To order a video, press one. To find out whether you’re talking to a human, press two. Or just stay on the line. I’m in no hurry.'] },
+    doc: { name: 'За кадром', who: 'документальное кино', seed: [1.2, 0.33, 0.18], ru: [A + 'ai-voice-doc-ru.mp3', 16, 'Целый период в истории Земли назван в честь Перми. Почти триста миллионов лет назад здесь плескалось тёплое море. А сегодня его раковины находят прямо в уральском камне.'],
+      en: [A + 'ai-voice-doc-en.mp3', 15, 'An entire chapter of Earth’s history is named after Perm. Nearly three hundred million years ago, a warm sea splashed here. And today, its shells are found right inside Ural stone.'] },
   };
+  let cur = 'ad', lang = 'ru';
   const N = 48;
-  for (let i = 0; i < N; i++) {
-    const b = document.createElement('i');
-    const h = 0.25 + 0.75 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.45));
-    b.style.height = Math.round(10 + h * 34) + 'px';
-    barsBox.appendChild(b);
-  }
+  for (let i = 0; i < N; i++) barsBox.appendChild(document.createElement('i'));
   const bars = [...barsBox.children];
+  const shape = (seed) => bars.forEach((b, i) => {
+    const h = 0.2 + 0.8 * Math.abs(Math.sin(i * seed[0]) * Math.cos(i * seed[1]) + seed[2] * Math.sin(i * 0.31));
+    b.style.height = Math.round(8 + Math.min(1, h) * 36) + 'px';
+  });
   const paint = () => {
     const k = audio.duration ? audio.currentTime / audio.duration : 0;
     const on = Math.round(k * N);
     bars.forEach((b, i) => b.classList.toggle('is-on', i < on));
   };
-  const setLang = (code) => {
-    const c = L[code]; if (!c) return;
+  const apply = (autoplay) => {
+    const v = V[cur], c = v[lang];
     const wasPlaying = !audio.paused;
-    audio.pause(); audio.src = c.src; audio.load();
-    langs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === code)));
-    text.textContent = c.text; text.lang = code;
-    play.setAttribute('aria-label', c.label.replace(/, \d+ секунд\S*$/, ''));
-    paint();
-    if (wasPlaying) audio.play().catch(() => {});
+    audio.pause(); audio.src = c[0]; audio.load();
+    styles.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.style === cur)));
+    langs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    text.textContent = '«' + c[2] + '»'; text.lang = lang;
+    kicker.textContent = `${v.name} · ${v.who}, ${c[1]} с`;
+    root.dataset.style = cur;
+    play.setAttribute('aria-label', `Слушать: ${v.name.toLowerCase()}, ${lang === 'ru' ? 'на русском' : 'на английском'}`);
+    shape(v.seed); paint();
+    if (wasPlaying || autoplay) audio.play().catch(() => {});
   };
-  langs.forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+  langs.forEach((b) => b.addEventListener('click', () => { lang = b.dataset.lang; apply(false); }));
+  // выбор жанра — сразу слушаем: это и есть демо
+  styles.forEach((b) => b.addEventListener('click', () => { cur = b.dataset.style; apply(true); }));
+  shape(V[cur].seed);
   play.addEventListener('click', () => {
     if (audio.paused) { if (audio.ended) audio.currentTime = 0; audio.play().catch(() => {}); }
     else audio.pause();

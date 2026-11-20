@@ -12018,7 +12018,33 @@ html:has(.cx-filterbar) { scroll-padding-top: 160px; }             /* фокус
 .ai-voice__bars { flex: 1; height: 44px; display: flex; align-items: center; gap: 3px; min-width: 0; }
 .ai-voice__bars i { flex: 1; min-width: 2px; border-radius: 2px; background: rgba(255, 255, 255, 0.22); }
 .ai-voice__bars i.is-on { background: #22CC54; }
-.ai-voice .ai-voice__text { margin: 0; font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, 0.9); max-width: none; }
+.ai-voice .ai-voice__text { margin: 0; font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, 0.9); max-width: none; min-height: 4.65em; }
+/* 21.11 витрина дикторов: жанры-«кнопки эфира» */
+.ai-voice { aspect-ratio: auto; min-height: 360px; transition: background-position 0.5s; }
+.ai-voice__kicker { display: inline-flex; align-items: center; gap: 8px; }
+.ai-voice__live { width: 8px; height: 8px; border-radius: 50%; background: #22CC54; box-shadow: 0 0 0 0 rgba(34, 204, 84, 0.5); }
+.ai-voice:has(.ai-voice__play.is-playing) .ai-voice__live { animation: aiVoiceLive 1.4s ease-out infinite; }
+@keyframes aiVoiceLive { 0% { box-shadow: 0 0 0 0 rgba(34, 204, 84, 0.55); } 100% { box-shadow: 0 0 0 8px rgba(34, 204, 84, 0); } }
+.ai-voice__styles { display: flex; flex-wrap: wrap; gap: 6px; }
+.ai-voice__style {
+  min-height: 34px; padding: 0 14px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 100px; cursor: pointer;
+  font: 500 13px/1 var(--font-ui); color: rgba(255, 255, 255, 0.78); background: rgba(255, 255, 255, 0.03);
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+.ai-voice__style:hover { color: #fff; border-color: rgba(255, 255, 255, 0.32); }
+.ai-voice__style[aria-pressed="true"] { color: #8dffb2; border-color: rgba(34, 204, 84, 0.7); background: rgba(34, 204, 84, 0.12); }
+.ai-voice__style:focus-visible { border-radius: 100px; }
+.ai-voice__bars i { transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.15s; }
+@media (max-width: 760px) {
+  .ai-voice { min-height: 0; }
+  .ai-voice__styles { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * clamp(18px, 2.4vw, 28px)); padding: 0 clamp(18px, 2.4vw, 28px); }
+  .ai-voice__styles::-webkit-scrollbar { display: none; }
+  .ai-voice__style { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-voice__live { animation: none !important; }
+  .ai-voice__bars i, .ai-voice__style { transition: none; }
+}
 .ai-voice :focus-visible { outline: 2px solid #8dffb2; outline-offset: 3px; }
 
 /* Черновик сценария */
