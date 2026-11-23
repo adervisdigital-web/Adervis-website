@@ -627,11 +627,10 @@ function initMotionToggle(headerRoot) {
     pausedByUs.forEach(a => { try { a.play(); } catch (e) { /* элемент удалён */ } });
     pausedByUs.clear();
   };
-  // Имя кнопок меняет CSS по html[data-motion] (скрытый текст внутри), aria-pressed не используем.
-  // Иконке в подвале даём подсказку при наведении с тем же текстом.
-  const sync = (off) => {
-    buttons.forEach(b => { if (b.classList.contains("footer-motion")) b.title = off ? "Включить анимацию" : "Остановить анимацию"; });
-  };
+  // Кнопка осталась только в мобильном меню, её текст меняет CSS по html[data-motion].
+  // Ключ "adervis-motion2": старый "adervis-motion" сброшен, когда убрали кнопку из подвала (2026-11-24),
+  // иначе на ПК у тех, кто раньше выключил анимацию, её нечем было бы включить.
+  const sync = () => {};
   // Движение, которое не видно через getAnimations(): SVG-анимации (SMIL),
   // фоновое видео в iframe, автопрокрутка отзывов. Его страницы слушают это событие.
   const extras = (off) => {
@@ -644,7 +643,7 @@ function initMotionToggle(headerRoot) {
   };
   const apply = (off, save) => {
     if (off) html.setAttribute("data-motion", "off"); else html.removeAttribute("data-motion");
-    if (save) { try { localStorage.setItem("adervis-motion", off ? "off" : "on"); } catch (e) { /* приватный режим */ } }
+    if (save) { try { localStorage.setItem("adervis-motion2", off ? "off" : "on"); } catch (e) { /* приватный режим */ } }
     sync(off);
     if (off) pauseAll(); else resumeAll();
     extras(off);
