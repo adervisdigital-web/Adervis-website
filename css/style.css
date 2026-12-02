@@ -12373,3 +12373,11 @@ a.yt-lite { text-decoration: none; }
 @media (max-width: 860px) {
   [data-theme="light"] .page-video .voice-toggle, [data-theme="light"] .page-design .voice-toggle { color: var(--vt); background: rgba(var(--vt-rgb), 0.10); border-color: rgba(var(--vt-rgb), 0.5); }
 }
+
+/* Шоурил на /design/: ролик без звука по кругу, кнопка паузы поверх (WCAG 2.2.2) */
+.design-reel { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; background: #0B0C10; box-shadow: 0 28px 80px -28px rgba(119, 51, 255, .45); }
+.design-reel video { display: block; width: 100%; height: 100%; object-fit: cover; background: #0B0C10; }
+.design-reel__toggle { position: absolute; right: 16px; bottom: 16px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .4); background: rgba(11, 12, 16, .78); color: #fff; font: 600 15px/1 var(--font-ui, inherit); cursor: pointer; transition: background .2s ease; }
+.design-reel__toggle:hover { background: rgba(11, 12, 16, .95); }
+.design-reel__toggle:focus-visible { outline: 3px solid #F6BD3A; outline-offset: 0; box-shadow: 0 0 0 6px #0B0C10; }
+@media (max-width: 480px) { .design-reel { border-radius: 14px; } .design-reel__toggle { right: 10px; bottom: 10px; font-size: 14px; padding: 0 14px; } }
