@@ -9,14 +9,15 @@
 //   TG_CHAT_ID   — id группы, куда падают заявки (например -5287777539)
 //
 // Переменная окружения (в wrangler.toml, не секрет):
-//   ALLOWED_ORIGIN — какому сайту разрешаем слать заявки (https://adervis.ru)
+//   ALLOWED_ORIGIN — каким сайтам разрешаем слать заявки, через запятую (https://adervis.ru,https://adervis.pro)
 
 export default {
   async fetch(request, env) {
     const origin = request.headers.get('Origin') || '';
-    const allowed = env.ALLOWED_ORIGIN || 'https://adervis.ru';
-    // Разрешаем сам домен и его www-вариант
-    const originOk = origin === allowed || origin === allowed.replace('://', '://www.');
+    // ALLOWED_ORIGIN — один адрес или несколько через запятую (adervis.ru, adervis.pro); www-вариант разрешён автоматически
+    const list = (env.ALLOWED_ORIGIN || 'https://adervis.ru').split(',').map(x => x.trim()).filter(Boolean);
+    const allowed = list[0];
+    const originOk = list.some(a => origin === a || origin === a.replace('://', '://www.'));
 
     const corsHeaders = {
       'Access-Control-Allow-Origin': originOk ? origin : allowed,
