@@ -1793,6 +1793,74 @@ html.sboot-on body{overflow:hidden}
       </div>
     </section>
 
+    <!-- Моушн-графика и 3D -->
+    <section class="section" id="motion">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Моушн-графика и 3D</span>
+          <h2>Графика, которая двигается: заставки, экраны, 3D</h2>
+          <p>Анимируем логотипы, собираем заставки и стингеры, делаем экраны для выставочных стендов и тач-стоек, оживляем продукт в 3D. Всё под формат площадки: от вертикали для соцсетей до LED-экрана 60 кадров в секунду</p>
+        </div>
+        <div class="mo-grid">
+          <a class="mo-tile mo-tile--wide reveal" href="/cases/lukoil-k2/" aria-label="Заставка ЛУКОЙЛ и 35 лет — смотреть кейс">
+            <video data-src="../cases/lukoil-k2/intro-full.mp4" poster="../cases/lukoil-k2/intro-full.webp" width="1280" height="698" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <span class="mo-tile__cap"><small>3D-заставка</small><b>Логотипы ЛУКОЙЛ и «35 лет»</b><span>Сборка из чертежа в объём, петля 60 с</span></span>
+          </a>
+          <a class="mo-tile mo-tile--tall reveal" href="/cases/lukoil-k2/" aria-label="Оборот персонажа 360 градусов — смотреть кейс">
+            <video data-src="../cases/lukoil-k2/turn.mp4" poster="../cases/lukoil-k2/turn-poster.webp" width="720" height="940" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <span class="mo-tile__cap"><small>ИИ + моушн</small><b>Оборот персонажа 360°</b><span>Бесшовная петля на подиуме</span></span>
+          </a>
+          <a class="mo-tile  reveal" href="/cases/lukoil-k2/" aria-label="Экран профессии — смотреть кейс">
+            <video data-src="../cases/lukoil-k2/screen.mp4" poster="../cases/lukoil-k2/screen-operator.webp" width="1600" height="872" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <span class="mo-tile__cap"><small>Экран стенда</small><b>Экран профессии</b><span>26 экранов в одном шаблоне, 2112×1152</span></span>
+          </a>
+          <a class="mo-tile  reveal" href="/cases/lukoil-k2/" aria-label="Подбор профессии — смотреть кейс">
+            <video data-src="../cases/lukoil-k2/select.mp4" poster="../cases/lukoil-k2/select.webp" width="1280" height="698" muted loop playsinline preload="none" aria-hidden="true"></video>
+            <span class="mo-tile__cap"><small>Интерактив</small><b>Подбор профессии</b><span>Лента для тач-стойки</span></span>
+          </a>
+        </div>
+        <div class="mo-foot reveal">
+          <ul class="mo-list">
+            <li>Анимация логотипа</li><li>Заставки и стингеры</li><li>Экраны для выставок и стоек</li><li>3D-продукт</li><li>Инфографика и титры</li><li>ИИ-персонажи в движении</li>
+          </ul>
+          <a class="btn" href="/cases/lukoil-k2/">Кейс: стойка для стенда ЛУКОЙЛ →</a>
+        </div>
+      </div>
+      <style>
+        .mo-grid{display:grid;grid-template-columns:1fr 1fr minmax(0,.72fr);grid-template-rows:auto auto;gap:16px;margin-top:8px}
+        .mo-tile{position:relative;display:block;overflow:hidden;border-radius:20px;border:1px solid var(--line);background:#0b0b0c;aspect-ratio:16/9;color:#fff;text-decoration:none;isolation:isolate}
+        .mo-tile--wide{grid-column:1/3}
+        .mo-tile--tall{grid-column:3;grid-row:1/3;aspect-ratio:auto}
+        .mo-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+        .mo-tile:hover video{transform:scale(1.035)}
+        .mo-tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(0,0,0,.72));z-index:1;pointer-events:none}
+        .mo-tile__cap{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;display:block;line-height:1.3}
+        .mo-tile__cap small{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;background:var(--c-video);padding:4px 8px;border-radius:999px;margin-bottom:8px}
+        .mo-tile__cap b{display:block;font-family:var(--font-display,inherit);font-size:clamp(16px,1.5vw,21px)}
+        .mo-tile__cap span{display:block;font-size:13.5px;opacity:.8;margin-top:3px}
+        .mo-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 28px;margin-top:22px}
+        .mo-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
+        .mo-list li{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14px;color:var(--muted)}
+        @media (max-width:900px){.mo-grid{grid-template-columns:1fr 1fr}.mo-tile--wide{grid-column:1/-1}.mo-tile--tall{grid-column:1;grid-row:auto;aspect-ratio:720/940}.mo-tile--tall~.mo-tile{aspect-ratio:auto}}
+        @media (max-width:560px){.mo-list{gap:6px}.mo-list li{font-size:12.5px;padding:6px 10px}.mo-foot .btn{width:100%;justify-content:center}.mo-grid{grid-template-columns:1fr}.mo-tile--tall{aspect-ratio:4/5}.mo-tile--tall~.mo-tile{aspect-ratio:16/9}}
+        @media (prefers-reduced-motion:reduce){.mo-tile video{transition:none}}
+      </style>
+      <script>
+      (function () {      // ролики грузятся и играют, только когда блок на экране
+        var vids = document.querySelectorAll('.mo-tile video[data-src]'); if (!vids.length) return;
+        var still = function () { return document.documentElement.getAttribute('data-motion') === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches; };
+        if (!('IntersectionObserver' in window)) { vids.forEach(function (v) { v.src = v.dataset.src; }); return; }
+        var io = new IntersectionObserver(function (en) {
+          en.forEach(function (e) { var v = e.target;
+            if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; if (!still()) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } }
+            else if (!v.paused) v.pause();
+          });
+        }, { rootMargin: '200px 0px' });
+        vids.forEach(function (v) { io.observe(v); });
+      })();
+      </script>
+    </section>
+
     <!-- Бэкстейдж: как мы снимаем -->
     <section class="section">
       <div class="container">
