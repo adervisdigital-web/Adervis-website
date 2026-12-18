@@ -42,6 +42,7 @@ const PAGES = [
   "cases/panorama/index.html",
   "cases/felix/index.html",
   "cases/lukoil-ai/index.html",
+  "cases/lukoil-k2/index.html",
   "cases/shabani-energy/index.html",
   "cases/zagadkino/index.html",
   "cases/stickbot/index.html",
