@@ -1855,7 +1855,7 @@ html.sboot-on body{overflow:hidden}
       <script>
       (function () {      // ролики грузятся и играют, только когда блок на экране
         var vids = document.querySelectorAll('#motion video[data-src]'); if (!vids.length) return;
-        var still = function () { return document.documentElement.getAttribute('data-motion') === 'off' || matchMedia('(prefers-reduced-motion: reduce)').matches; };
+        var still = function () { return document.documentElement.getAttribute('data-motion') === 'off'; };      // только кнопка «остановить анимацию» сайта; системную «уменьшить анимацию» не учитываем — спокойная петля, как ролики кейсов
         if (!('IntersectionObserver' in window)) { vids.forEach(function (v) { v.src = v.dataset.src; }); return; }
         var io = new IntersectionObserver(function (en) {
           en.forEach(function (e) { var v = e.target;
