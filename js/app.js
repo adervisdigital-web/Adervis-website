@@ -166,9 +166,12 @@ function showToast(msg, duration = 4000, actions = null) {
 }
 
 // На странице одновременно звучит только одна дорожка (шапка, ИИ-звонок, демо озвучки)
+// Немые фоновые ролики (autoplay muted) не трогаем: иначе каждый новый ролик при прокрутке
+// навсегда останавливал предыдущие, и на страницах с несколькими роликами они стояли стоп-кадром
+const audible = (m) => !m.muted && m.volume > 0;
 document.addEventListener("play", (e) => {
-  if (!(e.target instanceof HTMLMediaElement)) return;
-  document.querySelectorAll("audio, video").forEach((a) => { if (a !== e.target && !a.paused) a.pause(); });
+  if (!(e.target instanceof HTMLMediaElement) || !audible(e.target)) return;
+  document.querySelectorAll("audio, video").forEach((a) => { if (a !== e.target && !a.paused && audible(a)) a.pause(); });
 }, true);
 
 document.addEventListener("DOMContentLoaded", () => {
