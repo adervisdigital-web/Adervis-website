@@ -30,7 +30,29 @@
     var lbCounter = lb.querySelector('.gallery-lightbox__counter');
     var lbClose   = lb.querySelector('.gallery-lightbox__close');
 
+    /* Увеличение: большие листы (напр. «26 персонажей») на телефоне в окне мелкие —
+       нажатие по картинке раскрывает её в полный размер, по ней водят пальцем; повторное — назад */
+    var hint = '';
+    function canZoom() { return lbImg.naturalWidth > lbImg.getBoundingClientRect().width * 1.3; }
+    function updateZoomable() {
+      var z = canZoom(); lb.classList.toggle('can-zoom', z);
+      lbCounter.textContent = lbCounter.textContent.split(' · ')[0] + (z ? ' · нажмите на картинку, чтобы увеличить' : '');
+    }
+    function unzoom() { lb.classList.remove('is-zoomed'); lb.scrollTop = 0; lb.scrollLeft = 0; }
+    function toggleZoom(e) {
+      if (lb.classList.contains('is-zoomed')) { unzoom(); updateZoomable(); return; }
+      if (!canZoom()) return;
+      var r = lbImg.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+      lb.classList.add('is-zoomed');
+      lb.scrollLeft = fx * lbImg.offsetWidth - window.innerWidth / 2;
+      lb.scrollTop = fy * lbImg.offsetHeight - window.innerHeight / 2;
+      lbCounter.textContent = lbCounter.textContent.split(' · ')[0] + ' · нажмите ещё раз, чтобы уменьшить';
+    }
+    lbImg.addEventListener('click', function (e) { e.stopPropagation(); toggleZoom(e); });
+    lbImg.addEventListener('load', updateZoomable);
+
     function show(index, trigger) {
+      unzoom();
       if (trigger) lastTrigger = trigger;
       current = (index + imgs.length) % imgs.length;
       var img = imgs[current];
@@ -42,9 +64,11 @@
       lb.classList.add('is-open');
       document.body.style.overflow = 'hidden';
       if (!wasOpen) lbClose.focus();
+      if (lbImg.complete) updateZoomable();
     }
 
     function close() {
+      unzoom();
       lb.classList.remove('is-open');
       document.body.style.overflow = '';
       if (lastTrigger) { lastTrigger.focus(); lastTrigger = null; }
@@ -72,6 +96,7 @@
     var touchStartX = 0;
     lb.addEventListener('touchstart', function (e) { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
     lb.addEventListener('touchend', function (e) {
+      if (lb.classList.contains('is-zoomed')) return;      /* в увеличении палец водит по картинке, а не листает */
       var dx = e.changedTouches[0].clientX - touchStartX;
       if (Math.abs(dx) > 50) { dx < 0 ? show(current + 1) : show(current - 1); }
     });

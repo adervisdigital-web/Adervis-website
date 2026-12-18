@@ -1568,16 +1568,27 @@ function initScrollReveal() {
     return;
   }
 
-  const observer = new IntersectionObserver((entries, obs) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        obs.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15, rootMargin: "0px 0px -60px 0px" });
-
+  // Появляется, как только край блока зашёл на экран (раньше ждали 15 % площади — высокий блок
+  // на телефоне долго висел пустым местом)
+  const pending = new Set(targets);
+  const show = (el) => { el.classList.add("is-visible"); pending.delete(el); observer.unobserve(el); };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) show(entry.target); });
+  }, { threshold: 0, rootMargin: "0px 0px -40px 0px" });
   targets.forEach(el => observer.observe(el));
+
+  // Подстраховка: быстрый флик пальцем или переход по якорю проскакивают блок за один кадр,
+  // наблюдатель пересечения не видит — показываем всё, что уже выше низа экрана
+  let ticking = false;
+  const sweep = () => {
+    ticking = false;
+    const limit = window.innerHeight;
+    pending.forEach(el => { if (el.getBoundingClientRect().top < limit) show(el); });
+    if (!pending.size) window.removeEventListener("scroll", onScroll);
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(sweep); } };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("load", sweep);
 }
 
 // Калькулятор стоимости видео (страница /video) — три шага вместо одной формы:

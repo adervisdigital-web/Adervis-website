@@ -26,7 +26,7 @@
   <meta name="twitter:title" content="Стойка «Выбери профессию» для стенда ЛУКОЙЛ | Кейс ADERVIS">
   <meta name="twitter:description" content="Кейс ADERVIS для агентства K2 и ЛУКОЙЛ-ПЕРМЬ: интерактивная стойка на выставке «Образование и карьера 2026». 26 профессий семи компаний, 26 ИИ-персонажей в настоящей спецодежде с оборотом 360°, вся графика стойки за две недели.">
   <meta name="twitter:image" content="https://adervis.ru/cases/lukoil-k2.jpg">
-  <link rel="preload" href="/fonts/unbounded-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/unbounded-700-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../css/style.min.css?v=46d408d1">
+  <link rel="preload" href="/fonts/unbounded-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/unbounded-700-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../css/style.min.css?v=827c1354">
 
   <script type="application/ld+json">
   {
@@ -182,6 +182,11 @@
 
   /* демо-стенд: «кнопки» на стартовом экране, нажимаемые шаги и мозаика, окно с экраном стойки */
   .k2-start{position:relative}
+  .k2 .js-lightbox-item{cursor:zoom-in}
+  .k2 .js-lightbox-item:after{content:"";position:absolute;top:10px;right:10px;width:32px;height:32px;border-radius:50%;z-index:2;pointer-events:none;
+    background:rgba(0,0,0,.5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7'/%3E%3C/svg%3E") center/15px no-repeat;opacity:.85;transition:opacity .2s,transform .2s}
+  .k2 .js-lightbox-item:hover:after{opacity:1;transform:scale(1.08)}
+  .k2 .k2-pair__out.js-lightbox-item{position:relative}
   .k2-intro{margin-top:40px}
   .k2-facts{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 0;padding:0}
   .k2-facts li{border-left:2px solid var(--red);padding:4px 0 4px 16px;color:var(--muted);font-size:15px;line-height:1.5}
@@ -703,12 +708,12 @@ html.sboot-on body{overflow:hidden}
             <p class="k2-lead">Посетитель сам нажимает кнопку на тач-панели, и большой экран стенда показывает, какая профессия ему выпала. Возле стойки весь день стояла очередь, а у экрана фотографировались в касках.</p></div>
           <figure class="k2-frame reveal"><video src="stand.mp4" poster="stand-poster.webp" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="Стенд ЛУКОЙЛ на выставке: посетитель нажимает стартовый экран, большой экран подбирает профессию"></video></figure>
           <div class="k2-event__photos reveal">
-            <figure class="k2-frame"><img src="stand-guests.webp" alt="Гости выставки у тач-стойки ЛУКОЙЛ" width="1280" height="720" loading="lazy"><figcaption>Гости выставки у тач-стойки</figcaption></figure>
-            <figure class="k2-frame"><img src="stand-touch.webp" alt="Посетитель нажимает на стартовый экран тач-панели" width="1280" height="720" loading="lazy"><figcaption>Стартовый экран: выбор парня или девушки</figcaption></figure>
-            <figure class="k2-frame"><img src="stand-queue.webp" alt="Посетители у стенда, на экране стингер между роликами" width="1280" height="720" loading="lazy"><figcaption>На экране наш стингер между роликами</figcaption></figure>
-            <figure class="k2-frame"><img src="stand-lab.webp" alt="Посетители фотографируются у экрана «Инженер лабораторных исследований»" width="1280" height="720" loading="lazy"><figcaption>Фото на память со своей профессией</figcaption></figure>
-            <figure class="k2-frame"><img src="stand-kiosk.webp" alt="Стойка с тач-панелью на стенде ЛУКОЙЛ" width="1280" height="720" loading="lazy"><figcaption>Стойка среди посетителей</figcaption></figure>
-            <figure class="k2-frame"><img src="stand-35.webp" alt="Заставка «35 лет ЛУКОЙЛ» на экране во время выступления" width="1280" height="720" loading="lazy"><figcaption>Заставка «35 лет» на выступлениях</figcaption></figure>
+            <figure class="k2-frame js-lightbox-item"><img src="stand-guests.webp" alt="Гости выставки у тач-стойки ЛУКОЙЛ" width="1280" height="720" loading="lazy"><figcaption>Гости выставки у тач-стойки</figcaption></figure>
+            <figure class="k2-frame js-lightbox-item"><img src="stand-touch.webp" alt="Посетитель нажимает на стартовый экран тач-панели" width="1280" height="720" loading="lazy"><figcaption>Стартовый экран: выбор парня или девушки</figcaption></figure>
+            <figure class="k2-frame js-lightbox-item"><img src="stand-queue.webp" alt="Посетители у стенда, на экране стингер между роликами" width="1280" height="720" loading="lazy"><figcaption>На экране наш стингер между роликами</figcaption></figure>
+            <figure class="k2-frame js-lightbox-item"><img src="stand-lab.webp" alt="Посетители фотографируются у экрана «Инженер лабораторных исследований»" width="1280" height="720" loading="lazy"><figcaption>Фото на память со своей профессией</figcaption></figure>
+            <figure class="k2-frame js-lightbox-item"><img src="stand-kiosk.webp" alt="Стойка с тач-панелью на стенде ЛУКОЙЛ" width="1280" height="720" loading="lazy"><figcaption>Стойка среди посетителей</figcaption></figure>
+            <figure class="k2-frame js-lightbox-item"><img src="stand-35.webp" alt="Заставка «35 лет ЛУКОЙЛ» на экране во время выступления" width="1280" height="720" loading="lazy"><figcaption>Заставка «35 лет» на выступлениях</figcaption></figure>
           </div>
           <p class="k2-cap" style="grid-column:1/-1;margin-top:0">Нарезка и кадры из отчётного видео ЛУКОЙЛ-ПЕРМЬ с выставки «Образование и карьера 2026».</p>
         </div>
@@ -721,15 +726,15 @@ html.sboot-on body{overflow:hidden}
           <p class="k2-lead">Клиент прислал фотографии рабочих, эскизы спецодежды и логотипы компаний. По ним мы собирали каждого персонажа: крой, цвета, светоотражающие полосы, нашивки и надпись на спине.</p></div>
         <div class="k2-ref reveal">
           <div class="k2-pair">
-            <div class="k2-pair__src"><img src="client-photo.webp" alt="Фото рабочего ЛУКОЙЛ из материалов клиента" width="922" height="615" loading="lazy"><span class="k2-tag">Фото из ТЗ</span></div>
+            <div class="k2-pair__src js-lightbox-item"><img src="client-photo.webp" alt="Фото рабочего ЛУКОЙЛ из материалов клиента" width="922" height="615" loading="lazy"><span class="k2-tag">Фото из ТЗ</span></div>
             <span class="k2-pair__arrow" aria-hidden="true">→</span>
-            <div class="k2-pair__out"><img src="char-mashinist.webp" alt="Персонаж: машинист технологических насосов" width="365" height="900" loading="lazy"></div>
+            <div class="k2-pair__out js-lightbox-item"><img src="char-mashinist.webp" alt="Персонаж: машинист технологических насосов" width="365" height="900" loading="lazy"></div>
             <div class="k2-pair__lab"><span>Фото с производства</span><span>Машинист технологических насосов</span></div>
           </div>
           <div class="k2-pair">
-            <div class="k2-pair__src is-sketch"><img src="client-sketch.webp" alt="Эскиз спецодежды буровой компании БКЕ" width="1100" height="711" loading="lazy"><span class="k2-tag">Эскиз клиента</span></div>
+            <div class="k2-pair__src is-sketch js-lightbox-item"><img src="client-sketch.webp" alt="Эскиз спецодежды буровой компании БКЕ" width="1100" height="711" loading="lazy"><span class="k2-tag">Эскиз клиента</span></div>
             <span class="k2-pair__arrow" aria-hidden="true">→</span>
-            <div class="k2-pair__out"><img src="char-bke.webp" alt="Персонаж: мастер буровой БКЕ" width="334" height="900" loading="lazy"></div>
+            <div class="k2-pair__out js-lightbox-item"><img src="char-bke.webp" alt="Персонаж: мастер буровой БКЕ" width="334" height="900" loading="lazy"></div>
             <div class="k2-pair__lab"><span>Эскиз зимней формы БКЕ</span><span>Мастер буровой</span></div>
           </div>
         </div>
@@ -761,10 +766,10 @@ html.sboot-on body{overflow:hidden}
           <p class="k2-lead">Петля без шва, рост и положение на подиуме не прыгают. На большом экране видна каждая мелочь, поэтому каждый оборот проверяли покадрово: логотипы на каске, груди и спине, края, тень на полу.</p></div>
         <div class="k2-turn reveal">
           <figure class="k2-frame"><video src="turn.mp4" poster="turn-poster.webp" width="720" height="940" autoplay muted loop playsinline preload="metadata" aria-label="Машинист технологических насосов поворачивается на подиуме"></video></figure>
-          <figure class="k2-frame" style="background:#f4f4f4"><img src="turn-360.webp" alt="Тот же персонаж в восьми ракурсах" width="1600" height="2089" loading="lazy"></figure>
+          <figure class="k2-frame js-lightbox-item" style="background:#f4f4f4"><img src="turn-360.webp" alt="Тот же персонаж в восьми ракурсах" width="1600" height="2089" loading="lazy"></figure>
         </div>
         <p class="k2-cap">Машинист технологических насосов, ЛУКОЙЛ-Пермнефтеоргсинтез: экран стойки и восемь ракурсов того же оборота.</p>
-        <figure class="k2-frame k2-wide reveal" style="margin-top:28px;background:#f4f4f4"><img src="characters.webp" alt="Все 26 персонажей" width="1600" height="1599" loading="lazy"></figure>
+        <figure class="k2-frame k2-wide reveal js-lightbox-item" style="margin-top:28px;background:#f4f4f4"><img src="characters.webp" alt="Все 26 персонажей" width="1600" height="1599" loading="lazy"></figure>
         <p class="k2-swipe">Листайте вбок →</p>
         <p class="k2-cap">Все 26 персонажей. Каждого согласовывали с клиентом до анимации.</p>
       </div></div>
@@ -1120,6 +1125,7 @@ html.sboot-on body{overflow:hidden}
 </div>
 <!-- END:footer-placeholder --></div>
 
-  <script src="../../js/app.min.js?v=22571755"></script>
+  <script src="../../js/app.min.js?v=38e8611b"></script>
+  <script src="../../js/gallery.min.js?v=b874d8a3"></script>
 </body>
 </html>

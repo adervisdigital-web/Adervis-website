@@ -11239,6 +11239,14 @@ html:has(#cookieBanner:not([hidden])) { scroll-padding-bottom: 180px; }
 /* Закрытый лайтбокс галереи не должен ловить Tab и экранного диктора */
 .gallery-lightbox { visibility: hidden; transition: opacity 0.28s ease, visibility 0s linear 0.28s; }
 .gallery-lightbox.is-open { visibility: visible; transition: opacity 0.28s ease, visibility 0s; }
+.gallery-lightbox.can-zoom .gallery-lightbox__img { cursor: zoom-in; }
+.gallery-lightbox.is-zoomed { display: block; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.gallery-lightbox.is-zoomed .gallery-lightbox__overlay { position: fixed; }
+.gallery-lightbox.is-zoomed .gallery-lightbox__img { display: block; max-width: none; max-height: none; width: auto; transform: none; border-radius: 0; margin: 0 auto; cursor: zoom-out; transition: none; }
+.gallery-lightbox.is-zoomed .gallery-lightbox__prev, .gallery-lightbox.is-zoomed .gallery-lightbox__next { display: none; }
+.gallery-lightbox__counter { white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; }
+.gallery-lightbox.is-zoomed .gallery-lightbox__counter { background: rgba(0,0,0,.66); color: #fff; padding: 7px 12px; border-radius: 999px; }
+.gallery-lightbox.is-zoomed .gallery-lightbox__close { background: rgba(0,0,0,.66); }
 
 @media (max-width: 760px) {
   /* «Честные цифры» и такие же блоки — 2×2 вместо стены карточек в одну колонку */
