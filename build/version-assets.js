@@ -59,12 +59,14 @@ const ASSETS = [
   "css/style.min.css",
   "css/home.min.css",
   "css/pro.min.css",
+  "css/crm.min.css",
   "css/case-zagadkino.min.css",
   "js/app.min.js",
   "js/gallery.min.js",
   "js/hero3d.min.js",
   "js/hero3d-video.min.js",
   "js/spin360.min.js",
+  "js/crm.min.js",
 ];
 
 function hashOf(relPath) {
