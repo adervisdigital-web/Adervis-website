@@ -8,7 +8,7 @@
   /* ── Первый экран ── */
   const hero = $("#cxHero"), wipe = $("#cxWipe"), ph = $("#cxPh");
   if (hero && wipe && ph) {
-    const PARK = matchMedia("(max-width: 760px)").matches ? 67 : 58; // на телефоне линия правее: суммы в смете должны быть видны
+    const PARK = matchMedia("(max-width: 760px)").matches ? 67 : 62; // на телефоне линия правее: суммы в смете должны быть видны
     let x = PARK, raf = 0, touched = false;
     const light = () => { const r = ph.getBoundingClientRect(), h = hero.getBoundingClientRect(); hero.style.setProperty("--lx", (r.left + r.width / 2 - h.left).toFixed(1) + "px"); };
     const set = (v) => {
@@ -67,7 +67,7 @@
     };
     const ask = () => { if (!tick) { tick = true; requestAnimationFrame(paint); } };
     const mode = () => { const pin = wide.matches; deal.classList.toggle("is-pinned", pin); tl.hidden = !pin; // Сцены подгоняются под свободное место: ширина справа от текста и высота над таймлайном
-      if (pin) { const sc = $(".cx-step__scene", deal); deal.style.setProperty("--k", clamp(Math.min(sc.offsetWidth / 636, (innerHeight - 276) / 612), .72, 1.32).toFixed(3)); } if (!pin) steps.forEach((s) => s.classList.remove("is-past")); on = -1; paint(); };
+      if (pin) { const sc = $(".cx-step__scene", deal); deal.style.setProperty("--k", clamp(Math.min((sc.parentElement.clientWidth - sc.offsetLeft) / 708, (innerHeight - 262) / 616), .68, 1.2).toFixed(3)); } if (!pin) steps.forEach((s) => s.classList.remove("is-past")); on = -1; paint(); };
     clips.forEach((c) => c.dataset.step && c.addEventListener("click", () => {
       const r = track.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (+c.dataset.step + .35) / steps.length, behavior: still() ? "auto" : "smooth" });
     }));
@@ -76,7 +76,8 @@
 
   /* ── Ролики: один плеер, три записи ── */
   const vid = $("#cxVideo"), reel = $$(".cx-reel__i");
-  const play = $(".cx-play"); if (play) { play.addEventListener("click", () => { vid.play().catch(() => {}); vid.focus(); }); vid.addEventListener("play", () => { play.hidden = true; }); }
+  const play = $(".cx-play"); if (play) { play.addEventListener("click", () => { vid.play().catch(() => {}); vid.focus(); }); vid.addEventListener("play", () => { play.hidden = true; vid.controls = true; });
+    vid.controls = false; vid.addEventListener("click", () => { if (!vid.controls) play.click(); }); } // до запуска одна кнопка, без второй панели поверх обложки
   reel.forEach((b) => b.addEventListener("click", () => {
     if (b.getAttribute("aria-pressed") === "true") { vid.paused ? vid.play().catch(() => {}) : vid.pause(); return; }
     reel.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
@@ -86,10 +87,15 @@
   }));
 
   /* ── Экраны программы ── */
-  const tabs = $$(".cx-in__t"), frames = $$(".cx-in__f");
+  const tabs = $$(".cx-in__t"), frames = $$(".cx-in__f"), line = $("#cxInLine"); let timer = 0;
   tabs.forEach((b, i) => {
-    b.addEventListener("click", () => { tabs.forEach((x) => x.setAttribute("aria-pressed", String(x === b))); frames.forEach((f, k) => f.classList.toggle("is-on", k === i)); });
-    b.addEventListener("keydown", (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); n.click(); });
+    b.addEventListener("click", () => { tabs.forEach((x) => x.setAttribute("aria-pressed", String(x === b))); 
+      const was = frames.findIndex((f) => f.classList.contains("is-on")); if (was === i) return;
+      // Прежний экран лежит под новым, пока линия его открывает
+      frames.forEach((f, k) => { f.classList.toggle("is-on", k === i); f.classList.toggle("is-was", k === was); f.classList.toggle("is-wipe", k === i); });
+      line.classList.remove("is-go"); line.getBoundingClientRect(); line.classList.add("is-go"); clearTimeout(timer); timer = setTimeout(() => { frames.forEach((f) => f.classList.remove("is-was", "is-wipe")); line.classList.remove("is-go"); }, 1000);
+    });
+    b.addEventListener("keydown", (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); n.click(); });
   });
 
   /* ── Срок оплаты ── */

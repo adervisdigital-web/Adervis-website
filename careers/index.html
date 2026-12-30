@@ -321,7 +321,8 @@ html.sboot-on body{overflow:hidden}
     }
 
     var active = activeTopLink();
-    if (!active) active = nav.querySelector('.pill-nav__link:not(.pill-nav__link--drop)');
+    // Пункта текущей страницы в меню нет (например, /crm/) · капсулы нет вовсе.
+    // Раньше она вставала на «Главную» на любой такой странице.
 
     function moveTo (el) {
       if (!el) return;
@@ -338,26 +339,36 @@ html.sboot-on body{overflow:hidden}
         tube.style.opacity = '1';
         tube.style.transition = '';
       });
-    } else {
-      tube.style.opacity = '1';
     }
 
     nav.querySelectorAll('.pill-nav__link, .pill-nav__dropdown').forEach(function (item) {
       item.addEventListener('mouseenter', function () {
         var link = item.classList.contains('pill-nav__link') ? item
                   : item.querySelector('.pill-nav__link--drop');
-        if (link) moveTo(link);
+        if (!link) return;
+        // Капсула была скрыта · появляется сразу под пунктом, а не выезжает от края
+        if (tube.style.opacity !== '1') {
+          tube.style.transition = 'none'; moveTo(link); tube.getBoundingClientRect(); tube.style.transition = '';
+        } else moveTo(link);
+        tube.style.opacity = '1';
       });
     });
 
     nav.addEventListener('mouseleave', function () {
-      moveTo(activeTopLink() || active);
+      var back = activeTopLink();
+      if (back) moveTo(back); else tube.style.opacity = '0';
     });
 
     // Пересчёт по текущему активному пункту.
     function resync () {
-      moveTo(activeTopLink() || active);
+      var now = activeTopLink();
+      if (!now) return;
+      if (tube.style.opacity !== '1') { tube.style.transition = 'none'; moveTo(now); tube.getBoundingClientRect(); tube.style.transition = ''; }
+      else moveTo(now);
+      tube.style.opacity = '1';
     }
+    // app.js отмечает текущий пункт в своём DOMContentLoaded, позже этого кода
+    requestAnimationFrame(resync);
 
     // Шрифт Unbounded догружается уже после DOMContentLoaded и делает пункты
     // шире · без пересчёта индикатор остаётся на координатах запасного шрифта

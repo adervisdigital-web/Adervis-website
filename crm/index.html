@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="Смета из каталога, КП клиенту ссылкой, аванс онлайн, команда и прибыль по каждой съёмке. CRM для видеографов, фотографов и продакшн-студий. 7 дней бесплатно, от 290 ₽ в месяц.">
   <meta name="twitter:image" content="https://adervis.ru/assets/og/og-crm.jpg">
   <link rel="preload" href="/fonts/unbounded-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/unbounded-700-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../css/style.min.css?v=827c1354">
-  <link rel="stylesheet" href="../css/crm.min.css?v=43463e7c">
+  <link rel="stylesheet" href="../css/crm.min.css?v=0ef701e5">
   <script type="application/ld+json">
   {
   "@context": "https://schema.org",
@@ -358,7 +358,8 @@ html.sboot-on body{overflow:hidden}
     }
 
     var active = activeTopLink();
-    if (!active) active = nav.querySelector('.pill-nav__link:not(.pill-nav__link--drop)');
+    // Пункта текущей страницы в меню нет (например, /crm/) · капсулы нет вовсе.
+    // Раньше она вставала на «Главную» на любой такой странице.
 
     function moveTo (el) {
       if (!el) return;
@@ -375,26 +376,36 @@ html.sboot-on body{overflow:hidden}
         tube.style.opacity = '1';
         tube.style.transition = '';
       });
-    } else {
-      tube.style.opacity = '1';
     }
 
     nav.querySelectorAll('.pill-nav__link, .pill-nav__dropdown').forEach(function (item) {
       item.addEventListener('mouseenter', function () {
         var link = item.classList.contains('pill-nav__link') ? item
                   : item.querySelector('.pill-nav__link--drop');
-        if (link) moveTo(link);
+        if (!link) return;
+        // Капсула была скрыта · появляется сразу под пунктом, а не выезжает от края
+        if (tube.style.opacity !== '1') {
+          tube.style.transition = 'none'; moveTo(link); tube.getBoundingClientRect(); tube.style.transition = '';
+        } else moveTo(link);
+        tube.style.opacity = '1';
       });
     });
 
     nav.addEventListener('mouseleave', function () {
-      moveTo(activeTopLink() || active);
+      var back = activeTopLink();
+      if (back) moveTo(back); else tube.style.opacity = '0';
     });
 
     // Пересчёт по текущему активному пункту.
     function resync () {
-      moveTo(activeTopLink() || active);
+      var now = activeTopLink();
+      if (!now) return;
+      if (tube.style.opacity !== '1') { tube.style.transition = 'none'; moveTo(now); tube.getBoundingClientRect(); tube.style.transition = ''; }
+      else moveTo(now);
+      tube.style.opacity = '1';
     }
+    // app.js отмечает текущий пункт в своём DOMContentLoaded, позже этого кода
+    requestAnimationFrame(resync);
 
     // Шрифт Unbounded догружается уже после DOMContentLoaded и делает пункты
     // шире · без пересчёта индикатор остаётся на координатах запасного шрифта
@@ -429,7 +440,7 @@ html.sboot-on body{overflow:hidden}
       <div class="cx-wrap cx-hero__grid">
         <div class="cx-hero__text">
           <p class="cx-product"><img src="../assets/brand/crm-mark.svg" alt="" width="26" height="26"><span><b>ADERVIS CRM</b> для тех, кто снимает</span></p>
-          <h1>Смета и&nbsp;КП за&nbsp;15&nbsp;минут вместо вечера в&nbsp;<span class="cx-cell">Excel</span></h1>
+          <h1>Смета и&nbsp;КП за&nbsp;15&nbsp;минут <span class="cx-nb">вместо вечера</span> <span class="cx-nb">в <span class="cx-cell">Excel</span></span></h1>
           <p class="cx-lead">Собираете смету из каталога, клиент получает ссылку, утверждает и&nbsp;платит аванс с&nbsp;телефона. Съёмки, команда и&nbsp;прибыль по&nbsp;каждой сделке там&nbsp;же.</p>
           <div class="cx-cta">
             <a href="https://crm.adervis.ru" class="cx-btn" target="_blank" rel="noopener">Попробовать бесплатно<span class="sr-only"> (откроется в новой вкладке)</span></a>
@@ -443,7 +454,7 @@ html.sboot-on body{overflow:hidden}
             <div class="cx-app" aria-hidden="true">
               <div class="cx-app__bar">
                 <span class="cx-app__logo"><img src="../assets/brand/crm-mark.svg" alt="" width="16" height="16"></span>
-                <span class="cx-app__deal"><small>Сделка · Кофейня «Зерно»</small>Рекламный ролик, 30 секунд</span>
+                <span class="cx-app__deal"><small>Сделка · Кофейня «Зерно»</small><span>Рекламный ролик<i>, 30 секунд</i></span></span>
                 <span class="cx-app__stage">КП отправлено</span>
               </div>
               <div class="cx-app__body"><div class="cx-app__rows">
@@ -471,8 +482,8 @@ html.sboot-on body{overflow:hidden}
             </div>
 
             <div class="cx-xls" aria-hidden="true">
-              <div class="cx-xls__title"><span>смета_зерно_ФИНАЛ_3_правки (2).xlsx</span></div>
-              <div class="cx-xls__fx"><b>D19</b><i>fx</i>=СУММ(D2:D17)+Лист2!B4</div>
+              <div class="cx-xls__title"><span>смета_ФИНАЛ_3 (2).xlsx</span></div>
+              <div class="cx-xls__fx"><b>D19</b><i>fx</i><span>=СУММ(D2:D17)+Лист2!B4-ЕСЛИ(E8="скидка?";1000;0)+'[старая_смета.xlsx]Лист1'!$D$19</span></div>
               <table class="cx-xls__t">
                 <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
                 <tbody>
@@ -502,7 +513,7 @@ html.sboot-on body{overflow:hidden}
 
             <div class="cx-lit" aria-hidden="true"></div>
             <div class="cx-ruler" aria-hidden="true"></div>
-            <div class="cx-ph" id="cxPh" role="slider" tabindex="0" aria-label="Сравнить смету в Excel и в ADERVIS CRM" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58" aria-valuetext="58% экрана показывает CRM">
+            <div class="cx-ph" id="cxPh" role="slider" tabindex="0" aria-label="Сравнить смету в Excel и в ADERVIS CRM" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" aria-valuetext="62% сметы показано в CRM">
               <span class="cx-ph__cap is-crm">15 минут</span><span class="cx-ph__cap is-xls"><i>весь </i>вечер</span>
               <span class="cx-ph__head"></span><span class="cx-ph__line"></span>
             </div>
@@ -517,7 +528,7 @@ html.sboot-on body{overflow:hidden}
     <section class="cx-deal" id="flow" aria-labelledby="cx-deal-title">
       <div class="cx-wrap cx-deal__head">
         <h2 id="cx-deal-title">Одна сделка, от&nbsp;заявки до&nbsp;денег</h2>
-        <p>Рекламный ролик для кофейни, пример. Всё, что обычно разбросано по&nbsp;почте, чатам и&nbsp;таблицам, идёт здесь одной дорожкой.</p>
+        <p>Пример: рекламный ролик для кофейни. То, что обычно разбросано по&nbsp;почте, чатам и&nbsp;таблицам, идёт здесь одной дорожкой.</p>
       </div>
       <div class="cx-deal__track" id="cxTrack">
         <div class="cx-deal__pin">
@@ -531,19 +542,18 @@ html.sboot-on body{overflow:hidden}
                 <p>Вы отправили ссылку, он ответил с&nbsp;телефона. Заявка сама стала сделкой: кто, что снимаем и&nbsp;к&nbsp;какому числу.</p>
               </div>
               <div class="cx-step__scene" aria-hidden="true">
+                <div class="cx-shot is-facade"><img src="../assets/crm/film-facade.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></div>
                 <div class="cx-brief">
                   <b>Бриф на видео</b>
                   <p style="--i:0"><small>Что снимаем</small>Ролик к открытию второй кофейни</p>
                   <p style="--i:1"><small>Где покажете</small>ВКонтакте и экран в зале</p>
                   <p style="--i:2"><small>К какому числу</small>20 января</p>
                   <p style="--i:3"><small>Бюджет</small>до 120 000 ₽</p>
-                  <span class="cx-uib" style="--i:4">Отправить</span>
                 </div>
                 <div class="cx-lead-card" style="--i:6">
                   <small><i></i>Лид</small>
                   <b>Ролик к открытию второй кофейни</b>
-                  <span>Кофейня «Зерно»</span>
-                  <em>до 20 января</em>
+                  <span>Кофейня «Зерно», до 20 января</span>
                 </div>
               </div>
             </li>
@@ -559,7 +569,7 @@ html.sboot-on body{overflow:hidden}
                   <div class="cx-cat__find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>монтаж<i></i></div>
                   <div class="cx-cat__row" style="--i:0;--c:#4ade80"><u></u><span>Монтажёр<small>10 000 ₽ за смену</small></span><b class="is-in">в смете</b></div>
                   <div class="cx-cat__row" style="--i:1;--c:#4ade80"><u></u><span>Монтаж ролика<small>от 6 000 ₽ за ролик</small></span><b>Добавить</b></div>
-                  <div class="cx-cat__row" style="--i:2;--c:#4ade80"><u></u><span>Монтаж короткого Reels / Shorts<small>от 3 000 ₽ за ролик</small></span><b>Добавить</b></div>
+                  <div class="cx-cat__row" style="--i:2;--c:#4ade80"><u></u><span>Монтаж Reels / Shorts<small>от 3 000 ₽ за ролик</small></span><b>Добавить</b></div>
                   <div class="cx-cat__row" style="--i:3;--c:#4ade80"><u></u><span>Цветокоррекция<small>от 3 500 ₽ за ролик</small></span><b class="is-in">в смете</b></div>
                 </div>
                 <div class="cx-total" style="--i:4">
@@ -575,16 +585,10 @@ html.sboot-on body{overflow:hidden}
                 <h3>КП ушло ссылкой</h3>
                 <p>Не&nbsp;файлом в&nbsp;чат, а&nbsp;страницей с&nbsp;вашим названием. Клиент читает её с&nbsp;телефона и&nbsp;утверждает одной кнопкой, а&nbsp;вы видите, что он её открыл.</p>
               </div>
-              <div class="cx-step__scene is-phone" aria-hidden="true">
-                <div class="cx-phone"><div class="cx-phone__in">
-                  <div class="cx-kp__who"><i>П</i><span><b>Студия «Пример»</b><small>Коммерческое предложение</small></span></div>
-                  <h4>Ролик к открытию второй кофейни</h4>
-                  <div class="cx-kp__sum"><small>Итоговая стоимость</small><b>99 500 ₽</b></div>
-                  <ul><li>Режиссёр и оператор, 2 смены</li><li>Свет, камера, дрон</li><li>Монтаж и цветокоррекция</li></ul>
-                  <span class="cx-uib">Подписать и утвердить КП</span>
-                </div></div>
-                <div class="cx-note" style="--i:3"><i class="is-eye"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></i><span><b>Клиент открыл КП</b><small>сегодня в 10:24</small></span></div>
-                <div class="cx-note is-2" style="--i:6"><i class="is-ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><span><b>КП утверждено</b><small>Подпись: Мария Климова</small></span></div>
+              <div class="cx-step__scene" aria-hidden="true">
+                <div class="cx-phone is-kp"><div class="cx-phone__in"><img src="../assets/crm/link-kp.webp" alt="" width="600" height="1988" loading="lazy" decoding="async"></div></div>
+                <div class="cx-note" style="--i:5"><i class="is-eye"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></i><span><b>Клиент открыл КП</b><small>сегодня в 10:24</small></span></div>
+                <div class="cx-note is-2" style="--i:22"><i class="is-ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><span><b>КП утверждено</b><small>Подпись: Мария Климова</small></span></div>
               </div>
             </li>
 
@@ -604,27 +608,20 @@ html.sboot-on body{overflow:hidden}
                 <div class="cx-debt" style="--i:3">
                   <p><span>Оплачено</span><b>50%</b></p>
                   <div><i></i></div>
-                  <p><span>Осталось получить</span><b class="is-owe">49 750 ₽</b></p>
+                  <p><span>Осталось</span><b class="is-owe">49 750 ₽</b></p>
                 </div>
               </div>
             </li>
 
             <li class="cx-step">
               <div class="cx-step__text">
-                <p class="cx-step__time">Четверг</p>
+                <p class="cx-step__time is-long">Четверг</p>
                 <h3>Съёмка идёт по&nbsp;таймингу</h3>
                 <p>Группа открывает тайминг по&nbsp;ссылке и&nbsp;видит, что снимают сейчас и&nbsp;насколько отстаёте. Аккаунты никому заводить не&nbsp;нужно. Есть в&nbsp;тарифе «Про».</p>
               </div>
               <div class="cx-step__scene" aria-hidden="true">
-                <div class="cx-tm">
-                  <div class="cx-tm__head"><b>День 1, кофейня</b><span>отстаём на 15 минут</span></div>
-                  <p class="is-done" style="--i:0"><time>08:00</time><span>Сбор и свет</span><small>вся группа</small></p>
-                  <p class="is-done" style="--i:1"><time>09:30</time><span>Зёрна и помол, макро</span><small>оператор, гафер</small></p>
-                  <p class="is-now" style="--i:2"><time>11:00</time><span>Бариста за стойкой</span><small>сейчас</small></p>
-                  <p style="--i:3"><time>12:30</time><span>Обед</span><small></small></p>
-                  <p style="--i:4"><time>13:15</time><span>Гости и общий план</span><small>режиссёр, 6 гостей</small></p>
-                  <p style="--i:5"><time>16:00</time><span>Дрон, фасад</span><small>оператор</small></p>
-                </div>
+                <div class="cx-shot is-set"><img src="../assets/crm/film-set.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="cx-rec"><i></i>11:35</span></div>
+                <div class="cx-phone is-tm" style="--i:3"><div class="cx-phone__in"><img src="../assets/crm/link-timing.webp" alt="" width="600" height="2231" loading="lazy" decoding="async"></div></div>
               </div>
             </li>
 
@@ -635,9 +632,9 @@ html.sboot-on body{overflow:hidden}
                 <p>Сколько заплатил клиент, сколько ушло команде и&nbsp;на&nbsp;аренду, что осталось студии. По&nbsp;каждой сделке и&nbsp;за&nbsp;месяц, без сводной таблицы.</p>
               </div>
               <div class="cx-step__scene" aria-hidden="true">
-                <div class="cx-profit">
-                  <small>Прибыль по сделке</small>
-                  <b data-count="50500">50 500 ₽</b>
+                <div class="cx-shot is-final"><img src="../assets/crm/film-guests.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></div>
+                <div class="cx-profit" style="--i:3">
+                  <div class="cx-profit__top"><small>Прибыль по сделке</small><b data-count="50500">50 500 ₽</b></div>
                   <div class="cx-profit__bar"><i style="flex:34;--c:#a855f7"></i><i style="flex:11;--c:#60a5fa"></i><i style="flex:4;--c:#fb923c"></i><i style="flex:50.5;--c:#4ade80"></i></div>
                   <ul>
                     <li style="--c:#a855f7">Команда<b>34 000 ₽</b></li><li style="--c:#60a5fa">Аренда<b>11 000 ₽</b></li>
@@ -656,11 +653,11 @@ html.sboot-on body{overflow:hidden}
               <button type="button" class="cx-clip is-you" data-step="1" style="left:15.5%;width:15%;--t:1">Смета</button>
               <button type="button" class="cx-clip is-cl" data-step="2" style="left:31%;width:16.5%;--t:0">Читает КП</button>
               <button type="button" class="cx-clip is-cl" data-step="3" style="left:48%;width:12.5%;--t:0">Платит аванс</button>
-              <button type="button" class="cx-clip is-you" data-step="4" style="left:61%;width:12.5%;--t:1">Съёмка</button>
-              <span class="cx-clip is-you is-dim" style="left:74%;width:10%;--t:1" aria-hidden="true">Монтаж</span>
-              <button type="button" class="cx-clip is-cl" data-step="5" style="left:84.5%;width:15%;--t:0">Принимает ролик</button>
-              <span class="cx-clip is-money" style="left:52%;width:32%;--t:2" aria-hidden="true"><i></i><b>+49 750 ₽</b></span>
-              <span class="cx-clip is-money" style="left:84.5%;width:15%;--t:2" aria-hidden="true"><i></i><b>+49 750 ₽</b></span>
+              <button type="button" class="cx-clip is-you is-film" data-step="4" style="left:61%;width:11.5%;--t:1"><b>Съёмка</b><i class="cx-clip__f" style="background-image:url(../assets/crm/film-set-s.webp)"></i></button>
+              <span class="cx-clip is-you is-dim is-film" style="left:73%;width:11%;--t:1" aria-hidden="true"><b>Монтаж</b><i class="cx-clip__f" style="background-image:url(../assets/crm/film-pour-s.webp)"></i></span>
+              <button type="button" class="cx-clip is-cl is-film" data-step="5" style="left:84.5%;width:15%;--t:0"><b>Принимает</b><i class="cx-clip__f" style="background-image:url(../assets/crm/film-guests-s.webp)"></i></button>
+              <span class="cx-clip is-money" style="left:52%;width:32%;--t:2" aria-hidden="true"><b>+49 750 ₽</b><i></i></span>
+              <span class="cx-clip is-money" style="left:84.5%;width:15%;--t:2" aria-hidden="true"><b>+49 750 ₽</b><i></i></span>
               <div class="cx-tl__ph" aria-hidden="true"></div>
             </div>
           </div>
@@ -672,7 +669,10 @@ html.sboot-on body{overflow:hidden}
          Источник, обложку и субтитры меняет js/crm.js; без JS играет первый ролик. -->
     <section class="cx-films" id="films" aria-labelledby="cx-films-title">
       <div class="cx-wrap">
-        <h2 id="cx-films-title">Как работает CRM для&nbsp;продакшена</h2>
+        <div class="cx-films__head">
+          <h2 id="cx-films-title">Как работает CRM для&nbsp;продакшена</h2>
+          <p>Три ролика с&nbsp;голосом и&nbsp;субтитрами</p>
+        </div>
         <div class="cx-films__grid">
           <div class="cx-screen">
             <video id="cxVideo" controls preload="none" playsinline poster="../assets/video/crm/crm-howto-smeta-cover.webp" width="1600" height="900" aria-label="Первая смета за пару минут">
@@ -694,7 +694,6 @@ html.sboot-on body{overflow:hidden}
               <img src="../assets/video/crm/crm-promo-cover.webp" alt="" width="1280" height="720" loading="lazy">
               <span><b>Вся программа коротко</b><small>Промо, 25 секунд</small></span>
             </button>
-            <p class="cx-reel__note">Все ролики с&nbsp;голосом и&nbsp;субтитрами.</p>
           </div>
         </div>
       </div>
@@ -761,6 +760,7 @@ html.sboot-on body{overflow:hidden}
                 <picture class="is-light is-ph"><img src="../assets/crm/money-light-m.webp" alt="" width="640" height="1280" loading="lazy" decoding="async"></picture>
                 <figcaption><b>Деньги</b>Сколько пришло, ушло и сколько ещё должны. По сделке, за месяц и за год.</figcaption>
               </figure>
+              <i class="cx-in__line" id="cxInLine" aria-hidden="true"></i>
           </div>
         </div>
         <p class="cx-in__more">Ещё внутри: договоры по&nbsp;шаблонам, онлайн-брифы, готовые пакеты услуг, база клиентов и&nbsp;бот в&nbsp;Telegram, который присылает оплаты и&nbsp;напоминания.</p>
@@ -789,13 +789,13 @@ html.sboot-on body{overflow:hidden}
           <h2 id="cx-pr-title">Тарифы от&nbsp;290&nbsp;₽ в&nbsp;месяц</h2>
           <p>Первые 7 дней бесплатно, карта не&nbsp;нужна. Дальше разовая оплата на&nbsp;выбранный срок, автосписаний нет.</p>
         </div>
+        <div class="cx-pr__slab">
         <fieldset class="cx-per" id="cxPer"><legend class="sr-only">Срок оплаты</legend>
           <label><input type="radio" name="per" value="0" checked><span>Месяц</span></label>
-          <label><input type="radio" name="per" value="1"><span>3 месяца</span></label>
-          <label><input type="radio" name="per" value="2"><span>6 месяцев</span></label>
+          <label><input type="radio" name="per" value="1"><span>3 месяца<small>до&nbsp;22% дешевле</small></span></label>
+          <label><input type="radio" name="per" value="2"><span>6 месяцев<small>до&nbsp;34% дешевле</small></span></label>
           <label><input type="radio" name="per" value="3"><span>Год<small>до&nbsp;48% дешевле</small></span></label>
         </fieldset>
-        <div class="cx-pr__slab">
           <table>
             <caption class="sr-only">Сравнение тарифов ADERVIS CRM</caption>
             <thead><tr>
@@ -818,7 +818,7 @@ html.sboot-on body{overflow:hidden}
             </tr></thead>
             <tbody>
               <tr><th scope="row">Людей в команде</th><td>1</td><td class="is-pop">до 3</td><td>до 10</td></tr>
-              <tr><th scope="row">Сделок в работе</th><td>до 5</td><td class="is-pop">без ограничения</td><td>без ограничения</td></tr>
+              <tr><th scope="row">Сделок в работе</th><td>до 5</td><td class="is-pop">без лимита</td><td>без лимита</td></tr>
               <tr><th scope="row">Каталог услуг</th><td>короткий, фото и видео</td><td class="is-pop">полный, 211 позиций</td><td>полный, 211 позиций</td></tr>
               <tr><th scope="row">КП по ссылке с авансом</th><td><i class="is-y"><span class="sr-only">есть</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class="is-pop"><i class="is-y"><span class="sr-only">есть</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i></td><td><i class="is-y"><span class="sr-only">есть</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i></td></tr>
               <tr><th scope="row">Клиенты, календарь, финансы</th><td><i class="is-y"><span class="sr-only">есть</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i></td><td class="is-pop"><i class="is-y"><span class="sr-only">есть</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i></td><td><i class="is-y"><span class="sr-only">есть</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i></td></tr>
@@ -1074,6 +1074,6 @@ html.sboot-on body{overflow:hidden}
 <!-- END:footer-placeholder --></div>
 
   <script src="../js/app.min.js?v=38e8611b"></script>
-  <script src="../js/crm.min.js?v=d4611e71" defer></script>
+  <script src="../js/crm.min.js?v=d689975d" defer></script>
 </body>
 </html>
