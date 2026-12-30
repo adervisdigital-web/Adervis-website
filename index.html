@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://adervis.ru/assets/og/og-home.jpg">
   <link rel="preload" as="image" href="assets/cases/concept-team-1120.jpg" imagesrcset="assets/cases/concept-team-560.jpg 560w, assets/cases/concept-team-1120.jpg 1120w, assets/cases/concept-team-1680.jpg 1680w" imagesizes="(min-width: 901px) 560px, 100vw" media="(min-width: 901px)" fetchpriority="high">
   <link rel="preload" href="/fonts/unbounded-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/unbounded-700-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="css/style.min.css?v=827c1354">
-  <link rel="stylesheet" href="css/home.min.css?v=21e80109">
+  <link rel="stylesheet" href="css/home.min.css?v=134194ea">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -391,8 +391,8 @@ html.sboot-on body{overflow:hidden}
         <span>Написать</span>
       </a>
 
-      <!-- ADERVIS PLATFORM · кнопка с дропдауном продуктов: CRM и Stock.
-           Stock живёт на своём поддомене и открывается в новой вкладке · так же,
+      <!-- ADERVIS PLATFORM · кнопка с дропдауном продуктов: CRM, Stock и Plug.
+           Stock и Plug живут на своих поддоменах и открываются в новой вкладке · так же,
            как «Открыть платформу» у CRM в секции #platform на главной. -->
       <div class="pill-nav__dropdown" id="dropPlatform">
         <button type="button" class="site-header__platform pill-nav__link--drop"
@@ -417,6 +417,16 @@ html.sboot-on body{overflow:hidden}
             <span class="nav-mega__body">
               <span class="nav-mega__name">Adervis Stock</span>
               <span class="nav-mega__sub">Envato Elements · Файлы по ссылке</span>
+            </span>
+            <span class="sr-only">(откроется в новой вкладке)</span>
+          </a>
+          <a href="https://plug.adervis.ru/" class="nav-mega__item" target="_blank" rel="noopener" style="--acc:var(--gold)">
+            <span class="nav-mega__icon" style="color:var(--acc)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10a4 4 0 0 1 4 4v5a4 4 0 0 1-4 4H9c-2.4 0-4 1.3-6 4V8a4 4 0 0 1 4-4z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01" stroke-width="2.2"/></svg>
+            </span>
+            <span class="nav-mega__body">
+              <span class="nav-mega__name">Adervis Plug</span>
+              <span class="nav-mega__sub">Заказы · Видео · Звук · Дизайн · Фото</span>
             </span>
             <span class="sr-only">(откроется в новой вкладке)</span>
           </a>
@@ -1520,6 +1530,38 @@ html.sboot-on body{overflow:hidden}
               <ul class="pfs-cats">
                 <li>Шаблоны</li><li>Футажи</li><li>Музыка</li><li>Графика</li>
               </ul>
+            </div>
+          </article>
+
+          <!-- Plug: лента заказов, живёт на plug.adervis.ru. Цвета, логотип и форма «облачка» взяты
+               с самой платформы; карточка заказа справа помечена как пример. -->
+          <article class="pf-card pf-card--plug reveal" aria-labelledby="pf-plug-brand pf-plug-title">
+            <div class="pf-body">
+              <div class="pf-brand">
+                <img class="pf-plug-logo" id="pf-plug-brand" src="assets/brand/plug-logo-on-violet.svg" alt="ADERVIS Plug" width="106" height="63" loading="lazy">
+              </div>
+              <h3 class="pf-title" id="pf-plug-title">Здесь ищут монтажёра, дизайнера, звукорежиссёра</h3>
+              <p class="pf-desc">Не&nbsp;нужно сидеть в&nbsp;десятках чатов. Plug сам находит свежие заказы и&nbsp;складывает их&nbsp;в&nbsp;одну ленту. Увидели свой, написали человеку и&nbsp;договорились.</p>
+              <ul class="pf-facts">
+                <li>2&nbsp;дня бесплатно, без карты</li>
+                <li>Без процента с&nbsp;заказов</li>
+              </ul>
+              <div class="pf-actions">
+                <a href="https://plug.adervis.ru/" target="_blank" rel="noopener" class="pf-btn pf-btn--lime">Смотреть заказы<span class="sr-only"> (откроется в новой вкладке)</span></a>
+                <a href="https://plug.adervis.ru/login?for=client" target="_blank" rel="noopener" class="pf-btn pf-btn--ghost">Разместить заказ<span class="sr-only"> (откроется в новой вкладке)</span></a>
+              </div>
+            </div>
+            <div class="pf-visual pf-plug-scene" aria-hidden="true">
+              <div class="pfp-stage">
+                <div class="pfp-photo"><img src="assets/brand/plug-editor.webp" alt="" width="600" height="619" loading="lazy" decoding="async"></div>
+                <span class="pfp-tag is-a">Монтаж</span><span class="pfp-tag is-b">Озвучка</span><span class="pfp-tag is-c">3D</span>
+                <div class="pfp-order">
+                  <p><i>Новый</i><i>Пример</i></p>
+                  <b>Монтаж Reels и&nbsp;Shorts</b>
+                  <small>8&nbsp;минут назад</small>
+                  <strong>40&nbsp;000&nbsp;₽ <em>в&nbsp;месяц</em></strong>
+                </div>
+              </div>
             </div>
           </article>
         </div>

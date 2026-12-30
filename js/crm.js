@@ -73,7 +73,7 @@
     const ask = () => { if (!tick) { tick = true; requestAnimationFrame(paint); } };
 
     /* Кнопка проигрывает сделку: страница сама едет со скоростью таймлайна */
-    const stop = () => { if (!raf2) return; cancelAnimationFrame(raf2); raf2 = 0; deal.classList.remove("is-run"); run.setAttribute("aria-label", "Проиграть сделку"); };
+    const stop = () => { if (!raf2) return; cancelAnimationFrame(raf2); raf2 = 0; deal.classList.remove("is-run"); run.setAttribute("aria-label", "Проиграть историю"); };
     const start = () => {
       const s = span(); let t = clamp((scrollY - s.top) / s.len, 0, 1) * LEN, last = performance.now(); if (t > LEN - .15) t = 0;
       deal.classList.add("is-run"); run.setAttribute("aria-label", "Пауза");
