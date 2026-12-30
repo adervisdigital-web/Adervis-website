@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="Смета из каталога, КП клиенту ссылкой, аванс онлайн, команда и прибыль по каждой съёмке. CRM для видеографов, фотографов и продакшн-студий. 7 дней бесплатно, от 290 ₽ в месяц.">
   <meta name="twitter:image" content="https://adervis.ru/assets/og/og-crm.jpg">
   <link rel="preload" href="/fonts/unbounded-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/unbounded-700-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../css/style.min.css?v=827c1354">
-  <link rel="stylesheet" href="../css/crm.min.css?v=c8a42c01">
+  <link rel="stylesheet" href="../css/crm.min.css?v=62a5fe73">
   <script type="application/ld+json">
   {
   "@context": "https://schema.org",
@@ -125,6 +125,7 @@ html.sboot-on body{overflow:hidden}
   .sboot.is-out .sboot__core{transform:none}
 }
 </style>
+<noscript><style>.sboot{display:none}</style></noscript>
 <div class="sboot__core">
   <div class="sboot__logo">
     <svg class="sboot__glow" viewBox="71 597 3697 898" aria-hidden="true"><path d="M851.82,1313.11c-1.84-18.29-24.26-57.91-42.29-92.92l-224.72-440.55s-10.36-23.68-25.24-36.89c-11.98-10.62-30.58-11-30.58-11,0,0-18.27-.1-30.27,10.53-14.91,13.22-25.27,36.9-25.27,36.9l-224.98,440.69c-18.04,35.02-40.49,74.66-42.34,92.95-2.61,25.99,9.02,54.64,49.57,47.31,37.66-6.81,142.04-48.22,141.92-48.26l131.36-52.88,131.55,53.16c-.12.03,104.14,41.43,141.76,48.24,40.51,7.33,52.13-21.32,49.52-47.3v.02ZM892.57,1436.62c-22.18,14.24-55.61,20.45-75.88,17.74-57.35-7.68-136.59-40.4-136.59-40.4l-151.11-60.21-150.97,59.82s-79.29,32.73-136.67,40.4c-20.28,2.71-53.72-3.5-75.92-17.74-85.66-54.94-45.31-157.85-42.52-165.55,2.91-8.02,285.35-557.64,292.57-570.55,7.21-12.91,26.24-33.79,52.64-47.3,27.97-14.31,60.88-15.84,60.88-15.84,4.2.31,35.11,3.05,61.07,16.34,26.39,13.51,45.4,34.38,52.61,47.29,7.21,12.91,289.48,562.44,292.39,570.46,2.79,7.7,43.12,110.59-42.49,165.52v.02Z"/></svg>
@@ -522,27 +523,28 @@ html.sboot-on body{overflow:hidden}
       </div>
     </section>
 
-    <!-- Одна сделка на монтажном таймлайне. На широком экране блок закреплён, линию двигает прокрутка
-         (js/crm.js), на телефоне и без JS это обычная лента шагов. Картинки шагов декоративные:
+    <!-- Одна сделка на монтажном таймлайне. На широком экране это монтажный стол: монитор, под ним
+         дорожки, линию двигает прокрутка, кнопка или мышь (js/crm.js). На телефоне лента шагов
+         с маленьким таймлайном снизу, без JS просто лента. Картинки декоративные:
          весь смысл в заголовке и абзаце. Кнопки и подписи в них взяты из программы. -->
     <section class="cx-deal" id="flow" aria-labelledby="cx-deal-title">
       <div class="cx-wrap cx-deal__head">
         <h2 id="cx-deal-title">Одна сделка, от&nbsp;заявки до&nbsp;денег</h2>
-        <p>Пример: рекламный ролик для кофейни. То, что обычно разбросано по&nbsp;почте, чатам и&nbsp;таблицам, идёт здесь одной дорожкой.</p>
+        <p>Пример: рекламный ролик для кофейни. То, что обычно разбросано по&nbsp;почте, чатам и&nbsp;таблицам, здесь лежит на&nbsp;одном таймлайне.</p>
       </div>
       <div class="cx-deal__track" id="cxTrack">
         <div class="cx-deal__pin">
-          <div class="cx-deal__beam" aria-hidden="true"></div>
-          <ol class="cx-steps cx-wrap">
+          <div class="cx-deal__amb" aria-hidden="true"><i style="background-image:url(../assets/crm/film-facade-s.webp)"></i><i style="background-image:url(../assets/crm/film-desk-s.webp)"></i><i style="background-image:url(../assets/crm/film-read-s.webp)"></i><i style="background-image:url(../assets/crm/film-pay-s.webp)"></i><i style="background-image:url(../assets/crm/film-set-s.webp)"></i><i style="background-image:url(../assets/crm/film-guests-s.webp)"></i></div>
+          <div class="cx-suite">
+          <ol class="cx-steps">
 
             <li class="cx-step is-on">
               <div class="cx-step__text">
-                <p class="cx-step__time">10:02</p>
                 <h3>Клиент заполнил бриф</h3>
                 <p>Вы отправили ссылку, он ответил с&nbsp;телефона. Заявка сама стала сделкой: кто, что снимаем и&nbsp;к&nbsp;какому числу.</p>
               </div>
+              <div class="cx-film is-facade" aria-hidden="true"><img src="../assets/crm/film-facade.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
               <div class="cx-step__scene" aria-hidden="true">
-                <div class="cx-shot is-facade"><img src="../assets/crm/film-facade.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></div>
                 <div class="cx-brief">
                   <b>Бриф на видео</b>
                   <p style="--i:0"><small>Что снимаем</small>Ролик к открытию второй кофейни</p>
@@ -553,17 +555,17 @@ html.sboot-on body{overflow:hidden}
                 <div class="cx-lead-card" style="--i:6">
                   <small><i></i>Лид</small>
                   <b>Ролик к открытию второй кофейни</b>
-                  <span>Кофейня «Зерно», до 20 января</span>
+                  <span>Кофейня «Зерно»</span>
                 </div>
               </div>
             </li>
 
             <li class="cx-step">
               <div class="cx-step__text">
-                <p class="cx-step__time">10:05</p>
                 <h3>Смета собрана из&nbsp;каталога</h3>
                 <p>В&nbsp;каталоге больше 200 позиций с&nbsp;ценами. Один раз правите их под себя, дальше только нажимаете «Добавить». Итог, аванс и&nbsp;прибыль считаются сами.</p>
               </div>
+              <div class="cx-film is-desk" aria-hidden="true"><img src="../assets/crm/film-desk.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
               <div class="cx-step__scene" aria-hidden="true">
                 <div class="cx-cat">
                   <div class="cx-cat__find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>монтаж<i></i></div>
@@ -581,23 +583,23 @@ html.sboot-on body{overflow:hidden}
 
             <li class="cx-step">
               <div class="cx-step__text">
-                <p class="cx-step__time">10:17</p>
                 <h3>КП ушло ссылкой</h3>
                 <p>Не&nbsp;файлом в&nbsp;чат, а&nbsp;страницей с&nbsp;вашим названием. Клиент читает её с&nbsp;телефона и&nbsp;утверждает одной кнопкой, а&nbsp;вы видите, что он её открыл.</p>
               </div>
+              <div class="cx-film is-read" aria-hidden="true"><img src="../assets/crm/film-read.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
               <div class="cx-step__scene" aria-hidden="true">
                 <div class="cx-phone is-kp"><div class="cx-phone__in"><img src="../assets/crm/link-kp.webp" alt="" width="600" height="1988" loading="lazy" decoding="async"></div></div>
-                <div class="cx-note" style="--i:5"><i class="is-eye"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></i><span><b>Клиент открыл КП</b><small>сегодня в 10:24</small></span></div>
+                <div class="cx-note" style="--i:5"><i class="is-eye"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></i><span><b>Клиент открыл КП</b><small>только что</small></span></div>
                 <div class="cx-note is-2" style="--i:22"><i class="is-ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i><span><b>КП утверждено</b><small>Подпись: Мария Климова</small></span></div>
               </div>
             </li>
 
             <li class="cx-step">
               <div class="cx-step__text">
-                <p class="cx-step__time">10:41</p>
                 <h3>Аванс оплачен</h3>
                 <p>На&nbsp;той&nbsp;же странице: картой, через СБП, по&nbsp;вашей ссылке или реквизитам. В&nbsp;сделке появляется отметка, одним нажатием вносите её в&nbsp;финансы.</p>
               </div>
+              <div class="cx-film is-pay" aria-hidden="true"><img src="../assets/crm/film-pay.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
               <div class="cx-step__scene" aria-hidden="true">
                 <div class="cx-pay">
                   <i class="cx-pay__ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></i>
@@ -615,24 +617,22 @@ html.sboot-on body{overflow:hidden}
 
             <li class="cx-step">
               <div class="cx-step__text">
-                <p class="cx-step__time is-long">Четверг</p>
                 <h3>Съёмка идёт по&nbsp;таймингу</h3>
                 <p>Группа открывает тайминг по&nbsp;ссылке и&nbsp;видит, что снимают сейчас и&nbsp;насколько отстаёте. Аккаунты никому заводить не&nbsp;нужно. Есть в&nbsp;тарифе «Про».</p>
               </div>
+              <div class="cx-film is-set" aria-hidden="true"><img src="../assets/crm/film-set.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
               <div class="cx-step__scene" aria-hidden="true">
-                <div class="cx-shot is-set"><img src="../assets/crm/film-set.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="cx-rec"><i></i>11:35</span></div>
                 <div class="cx-phone is-tm" style="--i:3"><div class="cx-phone__in"><img src="../assets/crm/link-timing.webp" alt="" width="600" height="2231" loading="lazy" decoding="async"></div></div>
               </div>
             </li>
 
             <li class="cx-step">
               <div class="cx-step__text">
-                <p class="cx-step__time is-long">20 января</p>
                 <h3>Сдали и&nbsp;видно, сколько заработали</h3>
                 <p>Сколько заплатил клиент, сколько ушло команде и&nbsp;на&nbsp;аренду, что осталось студии. По&nbsp;каждой сделке и&nbsp;за&nbsp;месяц, без сводной таблицы.</p>
               </div>
+              <div class="cx-film is-guests" aria-hidden="true"><img src="../assets/crm/film-guests.webp" alt="" width="1600" height="900" loading="lazy" decoding="async"></div>
               <div class="cx-step__scene" aria-hidden="true">
-                <div class="cx-shot is-final"><img src="../assets/crm/film-guests.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></div>
                 <div class="cx-profit" style="--i:3">
                   <div class="cx-profit__top"><small>Прибыль по сделке</small><b data-count="50500">50 500 ₽</b></div>
                   <div class="cx-profit__bar"><i style="flex:34;--c:#a855f7"></i><i style="flex:11;--c:#60a5fa"></i><i style="flex:4;--c:#fb923c"></i><i style="flex:50.5;--c:#4ade80"></i></div>
@@ -645,21 +645,39 @@ html.sboot-on body{overflow:hidden}
             </li>
           </ol>
 
-          <div class="cx-tl cx-wrap" id="cxTl" hidden>
-            <div class="cx-tl__ruler" aria-hidden="true"><span style="left:0">Понедельник</span><span style="left:61%">Четверг</span><span style="left:84.5%">20 января</span></div>
-            <div class="cx-tl__names" aria-hidden="true"><span>Клиент</span><span>Вы</span><span>Деньги</span></div>
-            <div class="cx-tl__lanes">
-              <button type="button" class="cx-clip is-cl" data-step="0" style="left:0.5%;width:14.5%;--t:0">Бриф</button>
-              <button type="button" class="cx-clip is-you" data-step="1" style="left:15.5%;width:15%;--t:1">Смета</button>
-              <button type="button" class="cx-clip is-cl" data-step="2" style="left:31%;width:16.5%;--t:0">Читает КП</button>
-              <button type="button" class="cx-clip is-cl" data-step="3" style="left:48%;width:12.5%;--t:0">Платит аванс</button>
-              <button type="button" class="cx-clip is-you is-film" data-step="4" style="left:61%;width:11.5%;--t:1"><b>Съёмка</b><i class="cx-clip__f" style="background-image:url(../assets/crm/film-set-s.webp)"></i></button>
-              <span class="cx-clip is-you is-dim is-film" style="left:73%;width:11%;--t:1" aria-hidden="true"><b>Монтаж</b><i class="cx-clip__f" style="background-image:url(../assets/crm/film-pour-s.webp)"></i></span>
-              <button type="button" class="cx-clip is-cl is-film" data-step="5" style="left:84.5%;width:15%;--t:0"><b>Принимает</b><i class="cx-clip__f" style="background-image:url(../assets/crm/film-guests-s.webp)"></i></button>
-              <span class="cx-clip is-money" style="left:52%;width:32%;--t:2" aria-hidden="true"><b>+49 750 ₽</b><i></i></span>
-              <span class="cx-clip is-money" style="left:84.5%;width:15%;--t:2" aria-hidden="true"><b>+49 750 ₽</b><i></i></span>
+          <div class="cx-tl" id="cxTl" hidden>
+            <div class="cx-tl__bar">
+              <button type="button" class="cx-tl__play" id="cxRun" aria-label="Проиграть сделку"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-p" d="M8 5.1v13.8L19 12Z" fill="currentColor"/><path class="is-s" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg></button>
+              <output class="cx-tl__tc" id="cxTc" aria-hidden="true">00:00:00:00</output>
+              <span class="cx-tl__hint">Нажмите «играть», листайте или тяните линию</span>
+              <span class="cx-tl__name">Кофейня «Зерно», ролик к&nbsp;открытию</span>
+            </div>
+            <div class="cx-tl__names" aria-hidden="true"><span><b>V2</b>CRM</span><span><b>V1</b>Видео</span><span><b>A1</b>Деньги</span></div>
+            <div class="cx-tl__area" id="cxLanes">
+              <div class="cx-tl__ruler" aria-hidden="true"><i style="left:0%">00:00</i><i style="left:16.667%">00:04</i><i style="left:33.333%">00:08</i><i style="left:50%">00:12</i><i style="left:66.667%">00:16</i><i style="left:83.333%">00:20</i></div>
+              <div class="cx-tl__lane is-v2" aria-hidden="true">
+                <span class="cx-v2" style="left:1.875%;width:13.542%">Бриф</span>
+                <span class="cx-v2" style="left:18.542%;width:13.542%">Смета</span>
+                <span class="cx-v2" style="left:35.208%;width:13.542%">КП по&nbsp;ссылке</span>
+                <span class="cx-v2" style="left:51.875%;width:11.458%">Аванс</span>
+                <span class="cx-v2" style="left:66.458%;width:15.625%">Тайминг</span>
+                <span class="cx-v2" style="left:85.208%;width:13.542%">Прибыль</span>
+              </div>
+              <div class="cx-tl__lane is-v1">
+                <button type="button" class="cx-v1" data-step="0" style="left:0%;width:16.667%;--f:url(../assets/crm/film-facade-s.webp)" aria-label="Клиент заполнил бриф"><b>кофейня.mov</b></button>
+                <button type="button" class="cx-v1" data-step="1" style="left:16.667%;width:16.667%;--f:url(../assets/crm/film-desk-s.webp)" aria-label="Смета собрана из каталога"><b>смета.mov</b></button>
+                <button type="button" class="cx-v1" data-step="2" style="left:33.333%;width:16.667%;--f:url(../assets/crm/film-read-s.webp)" aria-label="КП ушло ссылкой"><b>клиент_читает.mov</b></button>
+                <button type="button" class="cx-v1" data-step="3" style="left:50%;width:14.583%;--f:url(../assets/crm/film-pay-s.webp)" aria-label="Аванс оплачен"><b>оплата.mov</b></button>
+                <button type="button" class="cx-v1" data-step="4" style="left:64.583%;width:18.750%;--f:url(../assets/crm/film-set-s.webp)" aria-label="Съёмка идёт по таймингу"><b>съёмка.mov</b></button>
+                <button type="button" class="cx-v1" data-step="5" style="left:83.333%;width:16.667%;--f:url(../assets/crm/film-guests-s.webp)" aria-label="Сдали и видно, сколько заработали"><b>премьера.mov</b></button>
+              </div>
+              <div class="cx-tl__lane is-a1" aria-hidden="true">
+                <span class="cx-a1" style="left:51.875%;width:33.083%"><b>Аванс <em>+49&nbsp;750&nbsp;₽</em></b></span>
+                <span class="cx-a1 is-2" style="left:85.208%;width:14.792%"><b>Остаток <em>+49&nbsp;750&nbsp;₽</em></b></span>
+              </div>
               <div class="cx-tl__ph" aria-hidden="true"></div>
             </div>
+          </div>
           </div>
         </div>
       </div>
@@ -675,24 +693,24 @@ html.sboot-on body{overflow:hidden}
         </div>
         <div class="cx-films__grid">
           <div class="cx-screen">
-            <video id="cxVideo" controls preload="none" playsinline poster="../assets/video/crm/crm-howto-smeta-cover.webp" width="1600" height="900" aria-label="Первая смета за пару минут">
-              <source src="../assets/video/crm/crm-howto-smeta.mp4" type="video/mp4">
-              <track kind="captions" src="../assets/video/crm/crm-howto-smeta.vtt" srclang="ru" label="Русские субтитры" default>
+            <video id="cxVideo" controls preload="none" playsinline poster="../assets/video/crm/crm-promo-cover.webp" width="1600" height="900" aria-label="Знакомьтесь: ADERVIS CRM">
+              <source src="../assets/video/crm/crm-promo.mp4" type="video/mp4">
+              <track kind="captions" src="../assets/video/crm/crm-promo.vtt" srclang="ru" label="Русские субтитры" default>
             </video>
             <button type="button" class="cx-play" aria-label="Смотреть ролик"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.1v13.8L19 12Z" fill="currentColor"/></svg></button>
           </div>
           <div class="cx-reel" role="group" aria-label="Выбор ролика">
-            <button type="button" class="cx-reel__i" aria-pressed="true" data-film="crm-howto-smeta">
+            <button type="button" class="cx-reel__i" aria-pressed="true" data-film="crm-promo">
+              <img src="../assets/video/crm/crm-promo-cover.webp" alt="" width="1600" height="900" loading="lazy">
+              <span><b>Знакомьтесь: ADERVIS&nbsp;CRM</b><small>Вся программа за&nbsp;25&nbsp;секунд</small></span>
+            </button>
+            <button type="button" class="cx-reel__i" aria-pressed="false" data-film="crm-howto-smeta">
               <img src="../assets/video/crm/crm-howto-smeta-cover.webp" alt="" width="1600" height="900" loading="lazy">
               <span><b>Первая смета за пару минут</b><small>Запись экрана, 40 секунд</small></span>
             </button>
             <button type="button" class="cx-reel__i" aria-pressed="false" data-film="crm-howto-kp">
               <img src="../assets/video/crm/crm-howto-kp-cover.webp" alt="" width="1600" height="900" loading="lazy">
               <span><b>КП и&nbsp;аванс по&nbsp;ссылке</b><small>Запись экрана, 39 секунд</small></span>
-            </button>
-            <button type="button" class="cx-reel__i" aria-pressed="false" data-film="crm-promo">
-              <img src="../assets/video/crm/crm-promo-cover.webp" alt="" width="1280" height="720" loading="lazy">
-              <span><b>Вся программа коротко</b><small>Промо, 25 секунд</small></span>
             </button>
           </div>
         </div>
@@ -1074,6 +1092,6 @@ html.sboot-on body{overflow:hidden}
 <!-- END:footer-placeholder --></div>
 
   <script src="../js/app.min.js?v=38e8611b"></script>
-  <script src="../js/crm.min.js?v=d689975d" defer></script>
+  <script src="../js/crm.min.js?v=7e84312e" defer></script>
 </body>
 </html>

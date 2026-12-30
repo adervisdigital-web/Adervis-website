@@ -39,39 +39,67 @@
     });
   }
 
-  /* ── Сделка на таймлайне ── */
+  /* ── Сделка на монтажном столе ── */
   const deal = $(".cx-deal"), track = $("#cxTrack"), tl = $("#cxTl");
   if (deal && track && tl) {
-    const steps = $$(".cx-step", deal), clips = $$(".cx-clip", tl), lanes = $(".cx-tl__lanes", tl), list = $(".cx-steps", deal);
-    const AT = [10.5, 25.5, 43.5, 60, 70.5, 98]; // где стоит линия на каждом шаге, % дорожки
-    const wide = matchMedia("(min-width: 1000px) and (min-height: 660px)");
-    let on = -1, tick = false;
+    const steps = $$(".cx-step", deal), lanes = $("#cxLanes"), v1 = $$(".cx-v1", tl), v2 = $$(".cx-v2", tl), amb = $$(".cx-deal__amb i", deal), run = $("#cxRun"), tc = $("#cxTc");
+    const T = [0, 4, 8, 12, 15.5, 20, 24], LEN = 24; // начало каждого клипа и длина сделки, секунды; те же числа в разметке
+    const wide = matchMedia("(min-width: 1000px) and (min-height: 540px)"), pinned = () => deal.classList.contains("is-pinned");
+    let on = -1, tick = false, raf2 = 0;
     // Числа докручиваются до итога, пока шаг открывается; в разметке стоит готовое число
     const count = (step) => $$("[data-count]", step).forEach((el) => {
       if (still()) return; const to = +el.dataset.count, plus = "plus" in el.dataset ? "+" : "", t0 = performance.now();
       const f = (now) => { const t = clamp((now - t0 - 250) / 1100, 0, 1), v = Math.round(to * (1 - Math.pow(1 - t, 4)) / 100) * 100; el.textContent = plus + (t < 1 ? v : to).toLocaleString("ru-RU") + "\u00a0₽"; if (t < 1 && step.classList.contains("is-on")) requestAnimationFrame(f); else el.textContent = plus + to.toLocaleString("ru-RU") + "\u00a0₽"; };
       requestAnimationFrame(f);
     });
-    const show = (n) => { if (n === on) return; on = n; steps.forEach((s, i) => { s.classList.toggle("is-on", i === n); s.classList.toggle("is-past", i < n); }); count(steps[n]); };
+    const show = (n) => { if (n === on) return; on = n; [steps, v1, v2, amb].forEach((l, k) => l.forEach((el, i) => el.classList.toggle(k && k < 3 ? "is-now" : "is-on", i === n))); if (pinned()) count(steps[n]); };
+    const span = () => { const r = track.getBoundingClientRect(); return { top: scrollY + r.top, len: r.height - innerHeight }; };
+    const jump = (t, smooth) => { const s = span(); scrollTo({ top: s.top + s.len * clamp(t / LEN, 0, 1), behavior: smooth && !still() ? "smooth" : "instant" }); };
     const paint = () => {
-      tick = false; const r = track.getBoundingClientRect();
-      if (!deal.classList.contains("is-pinned")) {
-        const l = list.getBoundingClientRect(); deal.style.setProperty("--fill", clamp((innerHeight * .62 - l.top) / (l.height - 78), 0, 1).toFixed(4)); return;
+      tick = false; let t;
+      if (pinned()) { const r = track.getBoundingClientRect(); t = clamp(-r.top / (r.height - innerHeight), 0, 1) * LEN; }
+      else { // лента: время считается от шага, который сейчас посередине экрана
+        const y = innerHeight * .5; t = 0;
+        steps.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top <= y) t = T[i] + clamp((y - r.top) / r.height, 0, 1) * (T[i + 1] - T[i]); });
       }
-      const p = clamp(-r.top / (r.height - innerHeight), 0, 1) * steps.length, n = Math.min(steps.length - 1, Math.floor(p)), k = p - n;
-      // Между шагами линия едет, на самом шаге почти стоит
-      const a = AT[n], next = n < AT.length - 1 ? AT[n + 1] : 99.6, e = clamp((k - .55) / .45, 0, 1), at = a + (next - a) * (e * e * (3 - 2 * e)) * .5 + (n && k < .25 ? (AT[n - 1] - a) * .5 * Math.pow(1 - k / .25, 2) : 0);
-      const L = lanes.getBoundingClientRect(), x = L.width * at / 100;
-      deal.style.setProperty("--phx", x.toFixed(1) + "px"); deal.style.setProperty("--px", (L.left + x).toFixed(1) + "px");
-      clips.forEach((c) => c.classList.toggle("is-lit", at >= parseFloat(c.style.left) - .4)); show(n);
+      const n = Math.max(0, T.findIndex((_, i) => t < T[i + 1] || i === steps.length - 1));
+      deal.style.setProperty("--phx", (lanes.clientWidth * t / LEN).toFixed(1) + "px");
+      steps[n].style.setProperty("--lt", clamp((t - T[n]) / (T[n + 1] - T[n]), 0, 1).toFixed(3));
+      const p = (v) => String(v).padStart(2, "0"); tc.textContent = `00:00:${p(Math.floor(t))}:${p(Math.floor(t % 1 * 25))}`;
+      show(n);
+      // Кнопка «наверх» сайта ложится на дорожки: пока таймлайн на экране, она скрыта
+      const d = track.getBoundingClientRect(); document.documentElement.classList.toggle("cx-suite-on", d.top < innerHeight * .5 && d.bottom > innerHeight * .8);
     };
     const ask = () => { if (!tick) { tick = true; requestAnimationFrame(paint); } };
-    const mode = () => { const pin = wide.matches; deal.classList.toggle("is-pinned", pin); tl.hidden = !pin; // Сцены подгоняются под свободное место: ширина справа от текста и высота над таймлайном
-      if (pin) { const sc = $(".cx-step__scene", deal); deal.style.setProperty("--k", clamp(Math.min((sc.parentElement.clientWidth - sc.offsetLeft) / 708, (innerHeight - 262) / 616), .68, 1.2).toFixed(3)); } if (!pin) steps.forEach((s) => s.classList.remove("is-past")); on = -1; paint(); };
-    clips.forEach((c) => c.dataset.step && c.addEventListener("click", () => {
-      const r = track.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (+c.dataset.step + .35) / steps.length, behavior: still() ? "auto" : "smooth" });
-    }));
-    addEventListener("scroll", ask, { passive: true }); addEventListener("resize", () => { mode(); }, { passive: true }); wide.addEventListener("change", mode); mode();
+
+    /* Кнопка проигрывает сделку: страница сама едет со скоростью таймлайна */
+    const stop = () => { if (!raf2) return; cancelAnimationFrame(raf2); raf2 = 0; deal.classList.remove("is-run"); run.setAttribute("aria-label", "Проиграть сделку"); };
+    const start = () => {
+      const s = span(); let t = clamp((scrollY - s.top) / s.len, 0, 1) * LEN, last = performance.now(); if (t > LEN - .15) t = 0;
+      deal.classList.add("is-run"); run.setAttribute("aria-label", "Пауза");
+      const f = (now) => { t += Math.min(now - last, 100) / 1000; last = now; jump(t); if (t >= LEN) { raf2 = 1; stop(); } else raf2 = requestAnimationFrame(f); };
+      raf2 = requestAnimationFrame(f);
+    };
+    run.addEventListener("click", () => raf2 ? stop() : start());
+    ["wheel", "touchstart", "pointerdown", "keydown"].forEach((e) => addEventListener(e, (ev) => { if (!run.contains(ev.target)) stop(); }, { passive: true }));
+
+    /* Линию можно тянуть по линейке, клипы ведут на свой шаг */
+    const ruler = $(".cx-tl__ruler", tl), scrub = (e) => { const r = lanes.getBoundingClientRect(); jump((e.clientX - r.left) / r.width * LEN); };
+    ruler.addEventListener("pointerdown", (e) => {
+      if (e.button) return; ruler.setPointerCapture(e.pointerId); scrub(e);
+      ruler.addEventListener("pointermove", scrub); ["pointerup", "pointercancel"].forEach((n) => ruler.addEventListener(n, () => ruler.removeEventListener("pointermove", scrub), { once: true }));
+    });
+    const open = (i) => pinned() ? jump(T[i] + (T[i + 1] - T[i]) * .3, true) : scrollTo({ top: scrollY + steps[i].getBoundingClientRect().top - 84, behavior: still() ? "instant" : "smooth" });
+    v1.forEach((c, i) => c.addEventListener("click", () => open(i))); v2.forEach((c, i) => c.addEventListener("click", () => open(i)));
+
+    const mode = () => {
+      stop(); deal.classList.toggle("is-pinned", wide.matches); tl.hidden = false; run.hidden = still();
+      const b = steps[0].getBoundingClientRect(); // экран программы занимает правую половину кадра и не касается краёв
+      deal.style.setProperty("--k", clamp(Math.min(b.width * .5 / 620, (b.height - (b.height < 420 ? 20 : 44)) / 540), .5, 1.25).toFixed(3)); on = -1; paint();
+    };
+    // Кадры раскодированы до того, как раздел покажется: на склейках нет запинок
+    if ("IntersectionObserver" in window) { const io = new IntersectionObserver((e) => { if (!e.some((x) => x.isIntersecting)) return; io.disconnect(); $$("img", deal).forEach((i) => { i.loading = "eager"; i.decode && i.decode().catch(() => {}); }); }, { rootMargin: "120% 0px" }); io.observe(deal); }
+    addEventListener("scroll", ask, { passive: true }); addEventListener("resize", mode, { passive: true }); wide.addEventListener("change", mode); mode();
   }
 
   /* ── Ролики: один плеер, три записи ── */
