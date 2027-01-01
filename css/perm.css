@@ -205,5 +205,74 @@
   .pm-end { padding-top: 250px; } .pm-end__pic { inset: 0 0 auto 0; width: 100%; height: 300px; -webkit-mask: linear-gradient(180deg, #000 40%, transparent 100%); mask: linear-gradient(180deg, #000 40%, transparent 100%); }
 }
 @media (max-width: 720px) and (max-height: 720px) { .pm-hero__media::after { background: linear-gradient(0deg, rgba(8, 9, 12, .96) 0%, rgba(8, 9, 12, .78) 60%, rgba(8, 9, 12, .4) 84%, rgba(8, 9, 12, .6) 100%); } .pm-hero h1 { margin-top: 28px; } }
+/* ── /video/perm/proizvodstvo/: съёмка на производстве ── */
+.pm-more-link { color: var(--link); text-underline-offset: 5px; }
+.pm-price__text .pm-more-link { display: table; margin-top: 10px; padding: 6px 0; font: 500 16px/1.4 var(--font-ui); }
+.pm--plant .pm-hero h1 { font-size: clamp(36px, 5.3vw, 78px); line-height: 1.07; }
+.pm--plant .pm-hero__media img, .pm--plant .pm-hero__media video { object-position: 62% 50%; }
+.pm-route { background: #0b0d11; color: var(--on); padding: clamp(72px, 8vw, 116px) 0 clamp(64px, 7vw, 104px); overflow: hidden; }
+.pm-route .pm-head p { color: var(--on2); } .pm-route .pm-head a { display: table; margin-top: 6px; padding: 6px 0; color: #fff; text-underline-offset: 5px; }
+/* Шесть планов стоят вплотную, как линия в цехе. Кадр внутри полосы не сжимается: полоса только открывает его */
+.pm-line-up { --pad: clamp(10px, 1.1vw, 18px); --w: 60.5vw; --h: min(calc(var(--w) * .5625), 74svh); display: flex; gap: 3px; height: var(--h); margin-top: 48px !important; }
+.pm-line-up li { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; contain: layout paint; transition: flex-grow .75s var(--out); background: #14181e; }
+.pm-line-up li.is-on { flex-grow: 7.5; }
+.pm-line-up button { position: absolute; inset: 0; width: 100%; border: 0; padding: 0; background: none; color: #fff; text-align: left; cursor: pointer; }
+.pm-line__pic { position: absolute; top: 0; bottom: 0; left: 50%; width: max(var(--w), calc(var(--h) * 1.7778)); transform: translateX(-50%); }
+.pm-line__pic img, .pm-line__pic video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pm-line__pic video { opacity: 0; transition: opacity .35s; } .pm-line__pic video.is-on { opacity: 1; }
+.pm-line-up button::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8, 9, 12, .9) 0%, rgba(8, 9, 12, .2) 34%, rgba(8, 9, 12, 0) 52%), rgba(8, 9, 12, .46); transition: background-color .4s; }
+.pm-line-up li.is-on button::after { background-color: rgba(8, 9, 12, 0); }
+.pm-line__name, .pm-line__text { position: absolute; z-index: 1; white-space: nowrap; }
+.pm-line__name { left: var(--pad); bottom: 22px; font: 600 clamp(14px, 1.15vw, 18px)/1.2 var(--font-ui); transform-origin: 0 100%; transition: transform .6s var(--out); }
+.pm-line-up li.is-on .pm-line__name { transform: translate(10px, -34px) scale(1.7); }
+.pm-line__text { left: calc(var(--pad) + 10px); bottom: 24px; font: 400 17px/1.4 var(--font-ui); color: #e3e6ea; opacity: 0; transition: opacity .2s; }
+.pm-line-up li.is-on .pm-line__text { opacity: 1; transition: opacity .45s .3s; }
+.pm-line-up button:focus-visible { outline-offset: -4px; border-radius: 0; }
+
+/* Где пригодится: список слева, пример справа */
+.pm-uses { position: relative; margin-top: 44px !important; }
+.pm-uses li { border-top: 1px solid var(--rule); padding: 24px 0; } .pm-uses li:last-child { border-bottom: 1px solid var(--rule); }
+.pm-uses h3 { font-size: clamp(21px, 2vw, 28px); font-weight: 600; letter-spacing: -.03em; line-height: 1.2; }
+.pm-uses p { margin-top: 10px; max-width: 48ch; color: var(--ink2); font: 400 17px/1.55 var(--font-ui); }
+.pm-uses a { display: table; margin-top: 8px; padding: 6px 0; color: var(--link); font: 500 16px/1.4 var(--font-ui); text-underline-offset: 5px; }
+.pm-uses img { border-radius: 14px; object-fit: cover; background: #fff; } .pm-uses li:nth-child(4) img { object-fit: contain; }
+@media (min-width: 1000px) and (hover: hover) {
+  /* картинка стоит напротив своей строки: чем ниже строка, тем ниже картинка */
+  .pm-uses { --iw: calc(min(var(--page-max, 1200px), 100vw - 48px) * .53); }
+  .pm-uses li { width: 42%; transition: opacity .3s; }
+  .pm-uses li:not(.is-on) { opacity: .8; }
+  .pm-uses li > img { position: absolute; top: calc((100% - var(--iw) * .7) * var(--k) / 4); right: 0; width: var(--iw); height: calc(var(--iw) * .7); opacity: 0; transform: scale(1.02); transition: opacity .45s, transform .9s var(--out); }
+  .pm-uses li.is-on > img { opacity: 1; transform: none; }
+}
+@media (max-width: 999px), (hover: none) {
+  .pm-uses li { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 32px; align-items: center; } .pm-uses img { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+}
+
+.pm-how { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(36px, 6vw, 88px); align-items: center; }
+.pm-how > img { width: 100%; height: 100%; max-height: 680px; object-fit: cover; object-position: 50% 20%; border-radius: 16px; }
+.pm-how ul { margin-top: 30px !important; }
+.pm-how li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px 32px; padding: 20px 0; border-top: 1px solid var(--rule); }
+.pm-how h3 { font: 600 18px/1.4 var(--font-ui); }
+.pm-how li p { color: var(--ink2); font: 400 17px/1.55 var(--font-ui); }
+.pm-head--sum b { display: block; margin-top: 6px; font-weight: 600; color: var(--link); white-space: nowrap; }
+.pm-sec--rule { padding-top: 0; }
+@media (max-width: 1199px) { .pm-how li { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+
+@media (max-width: 1099px) {
+  .pm-line-up { --w: 100%; height: auto; gap: 14px; margin-top: 30px !important; padding: 0 24px 6px !important; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .pm-line-up::-webkit-scrollbar { display: none; }
+  .pm-line-up li, .pm-line-up li.is-on { flex: 0 0 min(80vw, 480px); scroll-snap-align: center; border-radius: 14px; background: none; overflow: visible; contain: none; }
+  .pm-line-up button { position: static; display: block; } .pm-line-up button::after { content: none; }
+  .pm-line__pic { position: relative; display: block; left: 0; width: 100%; aspect-ratio: 4 / 3; transform: none; border-radius: 14px; overflow: hidden; }
+  .pm-line__name, .pm-line__text, .pm-line-up li.is-on .pm-line__name { position: static; display: block; white-space: normal; transform: none; }
+  .pm-line__name { margin-top: 14px; font-size: 20px; } .pm-line__text { margin-top: 5px; opacity: 1; color: var(--on2); }
+}
+@media (max-width: 720px) {
+  .pm--plant .pm-hero h1 { font-size: min(8.3vw, 54px); }
+  .pm--plant .pm-crumbs { flex-wrap: wrap; }
+  .pm-line-up { padding: 0 20px 6px !important; }
+  .pm-uses { margin-top: 30px !important; } .pm-uses li { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 26px 0 20px; }
+  .pm-how { grid-template-columns: minmax(0, 1fr); } .pm-how > img { aspect-ratio: 1 / 1; }
+}
 @media (prefers-reduced-motion: reduce) { .pm *, .pm *::before, .pm *::after { transition-duration: .01ms !important; } }
 [data-motion="off"] .pm *, [data-motion="off"] .pm *::before, [data-motion="off"] .pm *::after { transition-duration: .01ms !important; }

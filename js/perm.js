@@ -1,5 +1,5 @@
-/* /video/perm/: ролик первого экрана, карта съёмок, световой день. Без скрипта страница
-   полностью читается: кадры ведут на ролики во ВКонтакте, карта и график нарисованы в разметке. */
+/* /video/perm/ и /video/perm/proizvodstvo/: ролик первого экрана, карта съёмок, путь машины по цеху.
+   Без скрипта страницы полностью читаются: кадры ведут на ролики во ВКонтакте, карта нарисована в разметке. */
 (function () {
   var root = document.querySelector('.pm'); if (!root) return;
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -17,7 +17,7 @@
 
   // ── Первый экран ──
   var reel = $('#pmReel'), bar = $('.pm-now__bar'), now = $('#pmNowText'), btn = $('#pmPause');
-  var CUT = [[0, '«Битва роботов», дворец спорта «Молот»'], [2.84, '«Саундчек», спортклуб «Рокстар»'], [4.96, '«Битва роботов», второй этап'], [7.12, 'База отдыха «Раздолье» на Сылве'], [8.8, 'Открытие лета в «Раздолье»'], [10.64, 'Соревнования «Кубок Пармы»'], [13.24, 'Рестораны LOBANOV Rest'], [14.92, '«Брутальный нетворкинг» в «Зеленино»'], [16.2, '«Диско FEST 90-х», дворец спорта «Молот»']], LEN = 17.96;
+  var hero = $('#pmHero'), CUT = JSON.parse(hero.dataset.cuts), LEN = +hero.dataset.len, SRC = hero.dataset.reel;
   if (!calm && !save) {
     CUT.forEach(function (c, k) { var i = document.createElement('i'); i.style.flexGrow = (k + 1 < CUT.length ? CUT[k + 1][0] : LEN) - c[0]; i.onclick = function () { reel.currentTime = c[0] + .02; }; bar.appendChild(i); });
     var segs = $$('i', bar), cur = -1, inView = true, stopped = false;
@@ -30,18 +30,58 @@
     };
     var start = function () {
       var small = innerWidth <= 720, av1 = reel.canPlayType('video/mp4; codecs="av01.0.08M.10"') === 'probably';
-      reel.src = '/assets/perm/hero' + (small ? '-m' : '') + (av1 ? '-av1' : '') + '.mp4';
-      reel.addEventListener('error', function () { if (av1) { av1 = false; reel.src = '/assets/perm/hero' + (small ? '-m' : '') + '.mp4'; play(reel); } });
+      reel.src = SRC + (small ? '-m' : '') + (av1 ? '-av1' : '') + '.mp4';
+      reel.addEventListener('error', function () { if (av1) { av1 = false; reel.src = SRC + (small ? '-m' : '') + '.mp4'; play(reel); } });
       reel.addEventListener('playing', function () { reel.classList.add('is-on'); btn.hidden = false; requestAnimationFrame(tick); });
       play(reel);
     };
     if (document.readyState === 'complete') start(); else addEventListener('load', start);
     btn.addEventListener('click', function () { stopped = !stopped; btn.classList.toggle('is-off', stopped); btn.setAttribute('aria-label', stopped ? 'Включить видео на фоне' : 'Остановить видео на фоне'); if (stopped) reel.pause(); else play(reel); });
-    new IntersectionObserver(function (e) { inView = e[0].isIntersecting; if (!reel.src) return; if (inView && !stopped) play(reel); else reel.pause(); }, { threshold: .05 }).observe($('#pmHero'));
+    new IntersectionObserver(function (e) { inView = e[0].isIntersecting; if (!reel.src) return; if (inView && !stopped) play(reel); else reel.pause(); }, { threshold: .05 }).observe(hero);
   }
 
+  // ── Путь машины по цеху: раскрыт один кадр, остальные ждут узкими полосами ──
+  var line = $('#pmLine');
+  if (line) (function () {
+    var all = $$('li', line), cur = all[0], seen = false, tour = 0;
+    var run = function (li, go) {
+      var v = $('video', li); if (calm || save) return;
+      if (!go) { v.pause(); return; }
+      if (!v.src) { v.src = v.dataset.src; v.addEventListener('playing', function () { v.classList.add('is-on'); }); }
+      play(v);
+    };
+    var open = function (li) {
+      if (li === cur && li.classList.contains('is-on')) { run(li, seen); return; }
+      run(cur, false); cur.classList.remove('is-on'); $('button', cur).setAttribute('aria-expanded', 'false');
+      cur = li; li.classList.add('is-on'); $('button', li).setAttribute('aria-expanded', 'true'); line.style.setProperty('--on', all.indexOf(li)); run(li, seen);
+    };
+    var stop = function () { clearInterval(tour); tour = -1; };
+    all.forEach(function (li) {
+      li.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && !narrow.matches) { stop(); open(li); } });
+      $('button', li).addEventListener('click', function () { stop(); open(li); });
+      $('button', li).addEventListener('focus', function () { if (this.matches(':focus-visible')) { stop(); open(li); } });
+    });
+    var wait = 0;
+    line.addEventListener('scroll', function () {   // на телефоне играет кадр, который сейчас по центру
+      if (wait || !narrow.matches) return;
+      wait = setTimeout(function () { wait = 0; var m = innerWidth / 2, b = null, g = 1e9; all.forEach(function (li) { var r = li.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - m); if (d < g) { g = d; b = li; } }); open(b); }, 90);
+    }, { passive: true });
+    new IntersectionObserver(function (e) {
+      seen = e[0].isIntersecting; run(cur, seen);
+      // один раз сам проходит весь путь и останавливается на готовой машине
+      if (seen && !tour && !calm && !save && !narrow.matches) tour = setInterval(function () { var k = all.indexOf(cur) + 1; if (!seen) return; if (k < all.length) open(all[k]); else stop(); }, 2400);
+    }, { threshold: .45 }).observe(line);
+  })();
+
+  // ── Где пригодится: картинка справа меняется вместе со строкой ──
+  $$('#pmUses li').forEach(function (li, n, all) {
+    var on = function () { all.forEach(function (x) { x.classList.toggle('is-on', x === li); }); };
+    li.addEventListener('pointerenter', on); li.addEventListener('focusin', on);
+  });
+
   // ── Карта ──
-  var stage = $('#pmStage'), list = $('#pmShots'), shots = $$('.pm-shot', list), svg = $('.pm-map__svg'), on = null;
+  var stage = $('#pmStage'); if (!stage) return;
+  var list = $('#pmShots'), shots = $$('.pm-shot', list), svg = $('.pm-map__svg'), on = null;
   var mark = function (a) {
     if (a === on) return;
     if (on) { on.classList.remove('is-on'); var old = $('video', on); old.pause(); old.classList.remove('is-on'); }
