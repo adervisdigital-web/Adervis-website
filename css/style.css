@@ -11176,13 +11176,14 @@ body.no-clients .clients-ticker-section {
 
   /* 4. Баннер cookie: плотнее, текст слева, кнопка на всю ширину */
   .cookie-banner {
-    align-items: stretch;
+    flex-flow: row nowrap;
+    align-items: center;
     text-align: left;
-    gap: 10px;
-    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    gap: 14px;
+    padding: 9px 14px calc(9px + env(safe-area-inset-bottom, 0px)) 16px;
   }
-  .cookie-banner__text { font-size: 12px; line-height: 1.45; }
-  .cookie-banner__accept { min-height: 44px; padding: 10px 20px; }
+  .cookie-banner__text { flex: 1 1 0; min-width: 0; font-size: 12px; line-height: 1.35; }
+  .cookie-banner__accept { min-height: 44px; padding: 10px 16px; }
 }
 
 /* Якоря и фокус клавиатуры не прячутся под фиксированной шапкой (WCAG 2.4.11) */
@@ -11231,7 +11232,7 @@ html { scroll-padding-top: 84px; }
 
 /* Баннер cookie ниже модалок, лайтбоксов и уведомлений; фокус не прячется под ним */
 .cookie-banner { z-index: 950; }
-html:has(#cookieBanner:not([hidden])) { scroll-padding-bottom: 180px; }
+html:has(#cookieBanner:not([hidden])) { scroll-padding-bottom: 130px; }
 
 /* Модалка заявки прокручивается, когда не влезает (клавиатура, альбомная ориентация) */
 .modal-overlay { overflow-y: auto; align-items: safe center; }

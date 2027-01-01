@@ -1620,8 +1620,10 @@ function initVideoCalculator() {
     checkboxes.forEach(box => { if (box.checked) addOns += Number(box.dataset.add); });
 
     const center = base * mult + addOns;
-    const low = Math.round((center * 0.85) / 1000) * 1000;
-    const high = Math.round((center * 1.2) / 1000) * 1000;
+    // data-min — цена «от», которую обещаем на страницах: ниже неё калькулятор не опускается
+    const floor = Number(formatSelect.selectedOptions[0].dataset.min) || 0;
+    const low = Math.max(floor + (floor ? addOns : 0), Math.round((center * 0.85) / 1000) * 1000);
+    const high = Math.max(Math.round((low * 1.2) / 1000) * 1000, Math.round((center * 1.2) / 1000) * 1000);
 
     resultEl.textContent = `от ${formatPrice.format(low)} до ${formatPrice.format(high)} ₽`;
     return { low, high };
