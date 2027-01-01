@@ -107,10 +107,7 @@
 .pm-crew__in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px 56px; align-items: end; padding: 200px 0 56px; }
 .pm-crew__in p { color: #dfe2e7; font: 400 18px/1.55 var(--font-ui); }
 
-.pm-steps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 48px 80px; align-items: start; }
-.pm-steps__pics { position: sticky; top: 96px; display: grid; gap: 16px; }
-.pm-steps__pics img { width: 100%; height: auto; border-radius: 14px; }
-.pm-steps ol { counter-reset: s; margin-top: 36px; }
+.pm-steps ol { counter-reset: s; }
 .pm-steps li { counter-increment: s; position: relative; padding: 0 0 30px 60px; }
 .pm-steps li::before { content: counter(s); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--btn); color: #fff; font: 600 15px/1 var(--font-ui); }
 .pm-steps li:not(:last-child)::after { content: ''; position: absolute; left: 16px; top: 42px; bottom: 8px; width: 2px; background: var(--rule); }
@@ -118,26 +115,16 @@
 .pm-steps h3 { padding-top: 5px; font-size: 19px; font-weight: 600; letter-spacing: -.025em; line-height: 1.3; }
 .pm-steps li p { margin-top: 8px; color: var(--ink2); font: 400 17px/1.55 var(--font-ui); max-width: 52ch; }
 
-/* ── Световой день ── */
-.pm-light { background: var(--slab); }
-.pm-chart { --gut: 54px; margin-top: 44px; }
-.pm-chart__row { position: relative; margin: 18px 0 0 var(--gut); }
-.pm-read { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px; min-height: 40px; font: 500 18px/1.4 var(--font-ui); font-variant-numeric: tabular-nums; }
-.pm-read b { min-width: 7.2em; font: 600 24px/1.2 var(--disp); letter-spacing: -.03em; }
-.pm-read span + span { color: var(--ink2); }
-.pm-chart__box { position: relative; height: clamp(260px, 30vw, 400px); border-radius: 16px; background: linear-gradient(180deg, #0d1526, #17233d 50%, #0d1526); overflow: hidden; touch-action: pan-y; }
-.pm-sky { position: absolute; inset: 0; width: 100%; height: 100%; }
-.pm-hours i { position: absolute; right: calc(100% + 12px); transform: translateY(-50%); font: 500 14px/1 var(--font-ui); font-variant-numeric: tabular-nums; color: var(--ink2); }
-.pm:not(.pm-js) .pm-cursor { display: none; }
-.pm-cursor { position: absolute; inset: 0 auto 0 var(--x, 47%); width: 0; pointer-events: none; }
-.pm-cursor i { position: absolute; left: -1px; top: var(--y1, 10%); bottom: calc(100% - var(--y2, 90%)); width: 2px; background: #11151e; }
-.pm-cursor b { position: absolute; left: 0; top: var(--y, 50%); transform: translate(calc(-50% + var(--s, 0px)), -50%); padding: 6px 9px; border-radius: 8px; background: #11151e; color: #fff; font: 600 14px/1 var(--font-ui); font-variant-numeric: tabular-nums; }
-.pm-chart__box input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
-.pm-chart__box:focus-within { outline: 2px solid var(--red); outline-offset: 3px; }
-.pm-months { display: grid; grid-template-columns: repeat(12, 1fr); margin: 12px 0 0 var(--gut); color: var(--ink2); font: 500 14px/1 var(--font-ui); text-align: center; }
-.pm-months i, .pm-hours i { font-style: normal; }
+@media (min-width: 1000px) {
+  .pm-steps ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 32px; margin-top: 52px; }
+  .pm-steps li { padding: 58px 0 0; }
+  .pm-steps li:not(:last-child)::after { left: 46px; right: -20px; top: 16px; bottom: auto; width: auto; height: 2px; }
+  .pm-steps h3 { padding-top: 0; } .pm-steps li p { font-size: 16px; }
+}
+@media (max-width: 999px) { .pm-steps { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 32px 48px; align-items: start; } }
 
 /* ── Отзывы ── */
+.pm-sec--says { background: var(--slab); }
 .pm-says { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 72px; }
 .pm-says figure { margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
 .pm-says blockquote { margin: 0; font: 400 clamp(20px, 1.9vw, 25px)/1.5 var(--font-ui); text-wrap: pretty; }
@@ -147,7 +134,6 @@
 .pm-says a { display: table; margin-top: 8px; padding: 8px 0; color: var(--link); text-underline-offset: 5px; }
 
 /* ── Вопросы ── */
-.pm-sec--faq { padding-top: 0; }
 .pm-faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 36px 72px; align-items: start; }
 .pm-faq > div:first-child { position: sticky; top: 110px; } .pm-faq h2 { font-size: clamp(26px, 2.7vw, 38px); }
 .pm-faq > div > p { margin-top: 16px; color: var(--ink2); font: 400 17px/1.55 var(--font-ui); }
@@ -203,10 +189,7 @@
   .pm-extra { flex-direction: column; align-items: flex-start; } .pm-extra .pm-btn { width: 100%; }
   .pm-crew { min-height: 620px; } .pm-crew img { object-position: 50% 0; }
   .pm-crew__in { padding: 300px 0 36px; }
-  .pm-steps__pics { position: static; grid-template-columns: 1fr 1fr; gap: 10px; } .pm-steps__pics img { border-radius: 10px; }
   .pm-steps li { padding-left: 52px; }
-  .pm-read { flex-direction: column; gap: 2px; min-height: 86px; } .pm-read b { margin-bottom: 4px; }
-  .pm-chart { --gut: 40px; } .pm-months { font-size: 11px; } .pm-hours i { font-size: 12px; right: calc(100% + 7px); } .pm-months i:nth-child(even) { visibility: hidden; }
   .pm-faq > div:first-child { position: static; }
   .pm-faq details p { padding-right: 0; }
   .pm-end .pm-btn { width: 100%; }

@@ -80,30 +80,4 @@
     seen = e[0].isIntersecting;
     if (seen) { stage.classList.add('is-seen'); nearest(); } else mark(null);
   }, { threshold: .2 }).observe(stage);
-
-  // ── Световой день: те же формулы, что и у рисунка в разметке (58,01° с. ш., UTC+5) ──
-  var day = $('#pmDay'), box = $('.pm-chart__box'), read = $('#pmRead'), LA = 58.01 * Math.PI / 180;
-  var MON = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
-  var sun = function (n) {
-    var g = 2 * Math.PI / 365 * (n - .5), s = Math.sin, c = Math.cos;
-    var eq = 229.18 * (.000075 + .001868 * c(g) - .032077 * s(g) - .014615 * c(2 * g) - .040849 * s(2 * g));
-    var d = .006918 - .399912 * c(g) + .070257 * s(g) - .006758 * c(2 * g) + .000907 * s(2 * g) - .002697 * c(3 * g) + .00148 * s(3 * g);
-    var noon = 17 - 56.25 / 15 - eq / 60, h = function (a) { return Math.acos((s(a * Math.PI / 180) - s(LA) * s(d)) / (c(LA) * c(d))) * 12 / Math.PI; };
-    return [noon - h(-.833), noon - h(6), noon + h(6), noon + h(-.833)];
-  };
-  var hm = function (t) { var m = Math.round(t * 60); return Math.floor(m / 60) + ':' + ('0' + m % 60).slice(-2); };
-  var show = function () {
-    var n = +day.value, t = sun(n), dt = new Date(2027, 0, n), name = dt.getDate() + ' ' + MON[dt.getMonth()], top = function (v) { return Math.max(6, Math.min(94, (v - 3) / 20.5 * 100)) + '%'; };
-    var w = box.clientWidth, x = (n - 1) / 364 * w; box.style.setProperty('--x', x.toFixed(1) + 'px'); box.style.setProperty('--s', (Math.max(36, Math.min(w - 36, x)) - x).toFixed(1) + 'px');
-    box.style.setProperty('--y1', top(t[0])); box.style.setProperty('--y2', top(t[3]));
-    var r = $('[data-e="rise"]', box), e = $('[data-e="set"]', box);
-    r.style.setProperty('--y', top(t[0])); e.style.setProperty('--y', top(t[3])); r.textContent = hm(t[0]); e.textContent = hm(t[3]);
-    var p = read.children; p[0].textContent = name; p[1].textContent = 'светло с ' + hm(t[0]) + ' до ' + hm(t[3]);
-    p[2].textContent = t[2] - t[1] < 4.6 ? 'солнце низко, мягкий свет почти весь день' : 'мягкий свет до ' + hm(t[1]) + ' и после ' + hm(t[2]);
-    day.setAttribute('aria-valuetext', name + ', светло с ' + hm(t[0]) + ' до ' + hm(t[3]));
-  };
-  var d0 = new Date(); day.value = Math.min(365, Math.floor((new Date(2027, d0.getMonth(), Math.min(d0.getDate(), new Date(2027, d0.getMonth() + 1, 0).getDate()), 12) - new Date(2027, 0, 1)) / 864e5) + 1);
-  day.addEventListener('input', show); addEventListener('resize', show); show();
-  // мышью достаточно вести над графиком
-  box.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse' || e.buttons) return; var r = box.getBoundingClientRect(), n = Math.round((e.clientX - r.left) / r.width * 364) + 1; if (+day.value !== n) { day.value = n; show(); } });
 })();
