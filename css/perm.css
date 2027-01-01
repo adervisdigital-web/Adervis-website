@@ -100,9 +100,9 @@
 .pm-extra p { max-width: 68ch; color: var(--ink2); font: 400 17px/1.6 var(--font-ui); }
 
 /* ── Кто приедет ── */
-.pm-crew { position: relative; display: flex; align-items: flex-end; min-height: min(92svh, 820px); background: #0b0d11; color: #fff; overflow: hidden; }
+.pm-crew { position: relative; display: flex; align-items: flex-end; min-height: min(92svh, max(820px, 46vw)); background: #0b0d11; color: #fff; overflow: hidden; }
 .pm-crew picture, .pm-crew img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.pm-crew img { object-fit: cover; object-position: 70% 30%; }
+.pm-crew img { object-fit: cover; object-position: 100% 0; }
 .pm-crew::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(8, 9, 12, .94) 0%, rgba(8, 9, 12, .62) 30%, rgba(8, 9, 12, .06) 62%); }
 .pm-crew__in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px 56px; align-items: end; padding: 200px 0 56px; }
 .pm-crew__in p { color: #dfe2e7; font: 400 18px/1.55 var(--font-ui); }
@@ -187,7 +187,7 @@
   .pm-prices { margin-top: 36px !important; }
   .pm-price { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 24px 0 28px; } .pm-price__sum { grid-column: 1; margin: 0 !important; }
   .pm-extra { flex-direction: column; align-items: flex-start; } .pm-extra .pm-btn { width: 100%; }
-  .pm-crew { min-height: 620px; } .pm-crew img { object-position: 50% 0; }
+  .pm-crew { min-height: 620px; } .pm-crew img { object-position: 92% 0; }
   .pm-crew__in { padding: 300px 0 36px; }
   .pm-steps li { padding-left: 52px; }
   .pm-faq > div:first-child { position: static; }
